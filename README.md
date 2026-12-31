@@ -8,7 +8,7 @@ Monoficina no incluye IA ni cobra por ella. Usa la tuya, con tu cuenta, y corre 
 
 Necesitas [Node 24 o posterior](https://nodejs.org) y una IA que pueda leer archivos y usar la terminal, como Claude Code.
 
-1. Descarga este repo (**Code → Download ZIP**) y descomprímelo donde se vaya a quedar, o clónalo.
+1. [Descarga Monoficina](https://github.com/manueldev3/monoficina/archive/refs/heads/main.zip) y descomprímelo donde se vaya a quedar, o clónalo.
 2. Abre una terminal en esa carpeta y ejecuta:
 
    ```bash
@@ -36,6 +36,10 @@ Si no tienes Node, estos archivos lo descargan de nodejs.org dentro de la carpet
 - Mac: doble clic en `Monoficina en Mac.command`. Si macOS lo bloquea por venir de internet, permítelo en Ajustes del Sistema → Privacidad y seguridad.
 - Windows: doble clic en `Monoficina en Windows.bat`.
 - Linux: `bash monoficina-linux.sh`.
+
+### Qué está probado
+
+Es una versión temprana. Está probada en Mac con Claude Code. Windows, Linux y las demás IA tienen soporte, pero todavía no se han probado en uso real. Si algo falla, [cuéntalo aquí](https://github.com/manueldev3/monoficina/issues).
 
 ## Cómo funciona
 
@@ -66,7 +70,7 @@ Sin dependencias ni compilación. `npm test` ejecuta las pruebas y `npm run serv
 - `public/` página, instalador y aplicación · `public/app/office/` motor de la oficina
 - `data/` y `shared/` catálogo, plantillas, especialistas y recomendador
 - `shared/author.js` crédito y enlaces de donación y código
-- `docs/` PRD, contrato técnico y marketing
+- `docs/` PRD y contrato técnico
 
 Los modelos y precios de `data/` llevan fecha de verificación (`verifiedAt`): revísalos de vez en cuando.
 
@@ -74,7 +78,7 @@ Los modelos y precios de `data/` llevan fecha de verificación (`verifiedAt`): r
 
 Creado por [ManuelDeveloper](https://manueldeveloper.com).
 
-Si Monoficina te sirve, puedes apoyarlo con una donación en [Ko-fi](https://ko-fi.com/manueldeveloper) o en [GitHub Sponsors](https://github.com/sponsors/manueldev3).
+Si Monoficina te sirve, puedes apoyarla con una donación en [Ko-fi](https://ko-fi.com/manueldeveloper) o en [GitHub Sponsors](https://github.com/sponsors/manueldev3).
 
 **¿Quieres tu equipo de IA completo?** [Trabaja conmigo](https://manueldeveloper.com) y lo armamos a la medida de tu negocio.
 

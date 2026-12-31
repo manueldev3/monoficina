@@ -5,6 +5,10 @@
   "license": "AGPL-3.0-only",
   "author": "ManuelDeveloper (https://manueldeveloper.com)",
   "homepage": "https://manueldeveloper.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manueldev3/monoficina.git"
+  },
   "private": true,
   "type": "module",
   "engines": {
