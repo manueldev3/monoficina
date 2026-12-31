@@ -1,4 +1,4 @@
-// Monitos: personitas generadas por semilla, dibujadas píxel a píxel en una rejilla y con contorno automático.
+// Los monitos: personitas generadas por semilla, dibujadas píxel a píxel en una rejilla y con contorno automático.
 import { rng, ROLES } from './logic.js';
 
 export const FW = 24, FH = 34, FX = 12, FY = 30;      // tamaño del cuadro y punto de apoyo de los pies

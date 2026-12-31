@@ -25,7 +25,7 @@ export function officeView({ source, data = null, demo = false, gone = () => {} 
   let queued = false;
   let confirmRemove = false;
   let known = new Set();       // agentes en espera ya anunciados
-  const baseTitle = () => `${demo ? 'Demo' : office?.name || 'Oficina'} · Monitos`;
+  const baseTitle = () => `${demo ? 'Demo' : office?.name || 'Oficina'} · Monoficina`;
   const base = office ? `#/oficina/${encodeURIComponent(office.id)}` : '#/demo';
 
   // --- Estructura ---
@@ -254,7 +254,7 @@ export function officeView({ source, data = null, demo = false, gone = () => {} 
       } }, 'Quitar de la oficina'));
       return;
     }
-    fill(card.remove, h('p', null, `Se borran los datos de ${agent.name} en Monitos. El agente sigue funcionando y volverá a entrar si envía otra señal.`),
+    fill(card.remove, h('p', null, `Se borran los datos de ${agent.name} en Monoficina. El agente sigue funcionando y volverá a entrar si envía otra señal.`),
       h('div', { class: 'row' },
         h('button', { type: 'button', class: 'btn danger', onclick: async (e) => {
           e.target.disabled = true;

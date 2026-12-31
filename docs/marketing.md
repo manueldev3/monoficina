@@ -1,10 +1,10 @@
-# Marketing de Monitos (v0.2)
+# Marketing de Monoficina (v0.2)
 
 Borradores internos. Nada de esto se ha publicado.
 
 ## Posicionamiento
 
-Para personas que quieren sacar adelante un proyecto con su propia IA, sepan programar o no, Monitos arma al equipo, deja que su IA lo dirija como PM y lo muestra en una oficina en pixel art donde se ve de un vistazo quién trabaja, quién se atoró y quién espera respuesta. A diferencia de una terminal por agente o un panel de registros, el estado se lee por el lugar: cada monito camina a donde corresponde a lo que está haciendo.
+Para personas que quieren sacar adelante un proyecto con su propia IA, sepan programar o no, Monoficina arma al equipo, deja que su IA lo dirija como PM y lo muestra en una oficina en pixel art donde se ve de un vistazo quién trabaja, quién se atoró y quién espera respuesta. A diferencia de una terminal por agente o un panel de registros, el estado se lee por el lugar: cada monito camina a donde corresponde a lo que está haciendo.
 
 **Categoría:** oficina visual para tu propia IA. No incluye ni vende agentes o modelos.
 
@@ -35,12 +35,14 @@ No es para: quien busca que le vendan o alojen agentes, controlarlos a distancia
 
 ## Nombre
 
-**Monitos** es corto, describe lo que se ve y en México y otros países significa a la vez "muñequitos" y "monos". También suena a "monitor".
+**Monoficina** (mono + oficina) dice de qué trata y conserva a los monitos como personajes. Reemplaza a "Monitos", que ya es marca registrada para software de monitoreo (FREICON, registro internacional 1380477).
 
-Riesgos:
-- La disponibilidad de la marca, del dominio y de los usuarios en redes **está sin verificar**. Hay que revisarla antes de cualquier publicación.
-- En algunos países se entiende solo como "monos pequeños". Conviene probar el nombre con personas de al menos tres países.
-- Es una palabra común y puede ser difícil de encontrar en buscadores. Usar "Monitos, la oficina de tus agentes" en títulos.
+Revisado el 2026-12-31: sin resultados en TMview, GitHub ni npm; `.com`, `.app` y `.dev` sin registrar. Falta:
+- Que un abogado confirme la marca en Colombia y en los países donde se quiera crecer.
+- Revisar los usuarios en redes.
+- Comprobar con varias personas que se entiende y se escribe bien al oírlo.
+
+**No decir** que es la primera ni la única oficina de agentes en pixel art: hay varios proyectos parecidos. Lo que destaca: está en español, trae instalador guiado y arma el equipo según el proyecto.
 
 ## Lanzamiento en 4 semanas
 
@@ -51,10 +53,10 @@ Antes de empezar: verificar nombre y dominio, definir la licencia y dónde se de
 Objetivo: que 8 a 10 personas conecten un agente real sin ayuda. Pedir que compartan pantalla y anotar dónde se detienen.
 
 **Mensaje directo**
-> Hola, [nombre]. Hice Monitos: una oficina en pixel art donde ves trabajar a los agentes que ya usas. Corre en tu equipo y solo recibe metadatos. ¿Me regalas 20 minutos para ver cómo lo conectas? No te voy a explicar nada, quiero ver dónde se traba.
+> Hola, [nombre]. Hice Monoficina: una oficina en pixel art donde ves trabajar a los agentes que ya usas. Corre en tu equipo y solo recibe metadatos. ¿Me regalas 20 minutos para ver cómo lo conectas? No te voy a explicar nada, quiero ver dónde se traba.
 
 **Preguntas al terminar**
-> 1. ¿Qué crees que hace Monitos? 2. ¿Qué estaba haciendo cada monito? 3. ¿Qué te dio desconfianza? 4. ¿Lo dejarías abierto mañana? ¿Por qué?
+> 1. ¿Qué crees que hace Monoficina? 2. ¿Qué estaba haciendo cada monito? 3. ¿Qué te dio desconfianza? 4. ¿Lo dejarías abierto mañana? ¿Por qué?
 
 ### Semana 2: mostrar cómo se hace
 
@@ -65,12 +67,12 @@ Objetivo: corregir los tres tropiezos más repetidos y publicar avances.
 >
 > Así que les puse una oficina. Cuando un agente me necesita, camina a recepción y levanta la mano.
 >
-> Se llama Monitos. Pronto lo comparto.
+> Se llama Monoficina. Pronto lo comparto.
 
 *(Publicar la primera frase solo si es cierta para quien firma; si no, empezar en "Les puse una oficina a mis agentes".)*
 
 **Publicación 2, el detalle (con un clip de 10 s)**
-> En Monitos, el lugar es el estado:
+> En Monoficina, el lugar es el estado:
 >
 > Biblioteca: está leyendo o investigando.
 > Cuarto de servidores: usa la terminal o corre pruebas.
@@ -95,7 +97,7 @@ Objetivo: que quien llegue vea la demo y conecte su primer agente. Lanzar martes
 > [enlace]
 
 **Comunidades técnicas**
-> Título: Monitos: una oficina en pixel art para ver qué hacen tus agentes de IA
+> Título: Monoficina: una oficina en pixel art para ver qué hacen tus agentes de IA
 >
 > Hice un monitor local para agentes. Cada agente es un personaje y su lugar en la oficina indica su estado: escritorio, biblioteca, servidores, recepción si espera respuesta.
 >
@@ -110,7 +112,7 @@ Objetivo: que quien llegue vea la demo y conecte su primer agente. Lanzar martes
 >
 > Hola, [nombre]:
 >
-> Monitos ya está disponible. Conecta un agente y lo verás entrar por la puerta y sentarse en su escritorio.
+> Monoficina ya está disponible. Conecta un agente y lo verás entrar por la puerta y sentarse en su escritorio.
 >
 > Para empezar, elige una plantilla o abre la demo: [enlace]
 >
@@ -123,12 +125,12 @@ Objetivo: convertir las dudas reales en guías y decidir qué sigue.
 **Publicación, plantilla**
 > ¿Qué agentes necesitas para [tipo de proyecto]?
 >
-> Monitos propone un equipo: los roles, qué modelo le va a cada uno y por qué. Marca cuáles son esenciales, para que no conectes de más.
+> Monoficina propone un equipo: los roles, qué modelo le va a cada uno y por qué. Marca cuáles son esenciales, para que no conectes de más.
 >
 > [enlace a la plantilla]
 
 **Publicación, cierre del mes**
-> Un mes de Monitos. Lo que más nos pidieron: [1], [2] y [3].
+> Un mes de Monoficina. Lo que más nos pidieron: [1], [2] y [3].
 >
 > Empezamos por [1], porque [razón]. [2] tendrá que esperar.
 >
@@ -146,11 +148,11 @@ Grabar la oficina real de la aplicación. Si se usa la demo, el rótulo "Demo: d
 | 19–26 s | Un monito camina a recepción y levanta la mano | "Y si alguien te necesita, va a recepción y levanta la mano." |
 | 26–34 s | Se escribe un proyecto; aparecen escritorios vacíos con etiquetas | "¿No sabes qué agentes usar? Cuéntale tu proyecto y te propone el equipo." |
 | 34–40 s | Se conecta un agente; el monito entra y se sienta | "Usa la IA que ya tienes, desde tu equipo." |
-| 40–45 s | Oficina completa, nombre y enlace | "Monitos. Ve trabajar a tus agentes." |
+| 40–45 s | Oficina completa, nombre y enlace | "Monoficina. Ve trabajar a tus agentes." |
 
 ## Métricas
 
-Monitos no envía telemetría. Medimos solo lo que se obtiene fuera de la aplicación o lo que alguien decide contarnos.
+Monoficina no envía telemetría. Medimos solo lo que se obtiene fuera de la aplicación o lo que alguien decide contarnos.
 
 | Pregunta | Medida | De dónde sale |
 |---|---|---|

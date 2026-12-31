@@ -1,6 +1,6 @@
-# Conectar tus agentes a Monitos
+# Conectar tus agentes a Monoficina
 
-Monitos solo observa: los datos van siempre de tu agente a tu servidor local. Necesitas el **token** de tu oficina (aparece en la ventana "Conectar").
+Monoficina solo observa: los datos van siempre de tu agente a tu servidor local. Necesitas el **token** de tu oficina (aparece en la ventana "Conectar").
 
 **Qué se envía:** estado, nombre de la herramienta, nombre base del archivo, tokens usados.
 **Qué no se envía:** prompts, respuestas, código, comandos completos ni rutas.

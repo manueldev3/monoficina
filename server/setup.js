@@ -1,5 +1,5 @@
 // Instalación guiada: prepara la carpeta del proyecto y abre la IA de la persona.
-// Monitos no trabaja ni gasta por su cuenta: escribe las instrucciones y abre una terminal visible.
+// Monoficina no trabaja ni gasta por su cuenta: escribe las instrucciones y abre una terminal visible.
 import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, isAbsolute, join, parse, sep } from 'node:path';
@@ -7,7 +7,9 @@ import { buildHooks, nodePath, writeSettings } from '../connectors/claude-code-s
 import { aiById, AIS, detectAis, findBinary, openTerminal as openTerminalNow, pickFolder as pickFolderNow, run } from './tools.js';
 import { cleanText, HttpError, parseOffice } from './validate.js';
 
-const MARK = '<!-- creado por Monitos -->';
+const MARK = '<!-- creado por Monoficina -->';
+// También reconoce los archivos que hicimos cuando el proyecto se llamaba Monitos.
+const OURS = /creado por (?:Monoficina|Monitos)\b/;
 const bad = (message) => new HttpError(400, 'invalid_request', message);
 
 export const slug = (text) => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -110,7 +112,7 @@ ${others.length ? `\nEstos puestos trabajan con otra IA, en otra ventana:\n\n${o
 4. ${native
     ? 'Reparte el trabajo con la herramienta Agent, usando exactamente los subagentes de la lista. A cada uno dale un encargo completo: objetivo, archivos, límites y cómo se sabrá que quedó bien, porque no ve esta conversación. Lanza en paralelo solo tareas que no toquen los mismos archivos. Si la persona aprueba un especialista nuevo, crea su archivo en `.claude/agents/` con el mismo formato que los demás y un nombre que empiece con `monitos-`.'
     : 'Reparte el trabajo. Si puedes lanzar subagentes, usa uno por puesto; si no, asume cada puesto por turnos.'}
-${others.length ? '5. Para los puestos con otra IA, escribe su encargo en `.monitos/tareas/<código>.md` y pide a la persona que abra esa IA desde Monitos. Dejarán su resultado en `.monitos/entregas/<código>.md`.\n6.' : '5.'} Revisa cada entrega antes de darla por buena y devuélvela si algo falla. Al final junta todo, comprueba que funciona y explica a la persona cómo verlo o usarlo.
+${others.length ? '5. Para los puestos con otra IA, escribe su encargo en `.monitos/tareas/<código>.md` y pide a la persona que abra esa IA desde Monoficina. Dejarán su resultado en `.monitos/entregas/<código>.md`.\n6.' : '5.'} Revisa cada entrega antes de darla por buena y devuélvela si algo falla. Al final junta todo, comprueba que funciona y explica a la persona cómo verlo o usarlo.
 
 ## Gasta lo menos posible
 
@@ -160,7 +162,7 @@ export class Setup {
   }
 
   async status() {
-    return { platform: process.platform, defaultFolder: join(this.home, 'Monitos'), ais: await this.detect() };
+    return { platform: process.platform, defaultFolder: join(this.home, 'Monoficina'), ais: await this.detect() };
   }
 
   /** Lo que la app necesita para ofrecer "Abrir mi IA". */
@@ -182,10 +184,10 @@ export class Setup {
       if (folder === parse(folder).root || off.includes(folder) || home.startsWith(folder + sep)) {
         throw bad('Esa carpeta es demasiado general: tu IA podría tocar archivos que no son del proyecto. Elige o crea una carpeta solo para él.');
       }
-      if (folder === realpathSync(this.rootDir)) throw bad('Esa es la carpeta de Monitos. Elige la de tu proyecto.');
+      if (folder === realpathSync(this.rootDir)) throw bad('Esa es la carpeta de Monoficina. Elige la de tu proyecto.');
       return folder;
     }
-    const base = join(this.home, 'Monitos', slug(name) || 'mi-proyecto');
+    const base = join(this.home, 'Monoficina', slug(name) || 'mi-proyecto');
     let folder = base;
     for (let n = 2; existsSync(folder); n += 1) folder = `${base}-${n}`;
     mkdirSync(folder, { recursive: true });
@@ -255,7 +257,7 @@ export class Setup {
       mkdirSync(agentsDir, { recursive: true });
       // Los puestos de una oficina anterior en esta misma carpeta ya no forman parte del equipo.
       for (const file of readdirSync(agentsDir)) {
-        if (/^monitos-.+\.md$/.test(file) && readFileSync(join(agentsDir, file), 'utf8').includes(MARK)) rmSync(join(agentsDir, file));
+        if (/^monitos-.+\.md$/.test(file) && OURS.test(readFileSync(join(agentsDir, file), 'utf8'))) rmSync(join(agentsDir, file));
       }
       for (const s of seats) if (s.agentName) writeFileSync(join(agentsDir, `${s.agentName}.md`), agentFile(s), { flag: 'wx' });
       writeSettings(folder, buildHooks({ config }));
@@ -306,25 +308,25 @@ export class Setup {
   }
 
   async shortcut() {
-    const mark = 'creado por Monitos';
+    const mark = 'creado por Monoficina';
     let desktop = join(this.home, 'Desktop');
     let name, text;
     if (process.platform === 'darwin') {
-      name = 'Monitos.command';
-      text = `#!/bin/bash\n# ${mark}\nexec '${join(this.rootDir, 'Monitos en Mac.command').replaceAll("'", `'\\''`)}'\n`;
+      name = 'Monoficina.command';
+      text = `#!/bin/bash\n# ${mark}\nexec '${join(this.rootDir, 'Monoficina en Mac.command').replaceAll("'", `'\\''`)}'\n`;
     } else if (process.platform === 'win32') {
       const found = (await run('powershell.exe', ['-NoProfile', '-Command', "[Console]::OutputEncoding=[Text.Encoding]::UTF8; [Environment]::GetFolderPath('Desktop')"])).stdout.trim();
       desktop = found || desktop;
-      name = 'Monitos.bat';
-      text = `@echo off\r\nrem ${mark}\r\nchcp 65001 >nul\r\ncall "${join(this.rootDir, 'Monitos en Windows.bat').replaceAll('%', '%%')}"\r\n`;
+      name = 'Monoficina.bat';
+      text = `@echo off\r\nrem ${mark}\r\nchcp 65001 >nul\r\ncall "${join(this.rootDir, 'Monoficina en Windows.bat').replaceAll('%', '%%')}"\r\n`;
     } else {
       desktop = (await run('xdg-user-dir', ['DESKTOP'])).stdout.trim() || desktop;
-      name = 'monitos.desktop';
-      text = `[Desktop Entry]\n# ${mark}\nType=Application\nName=Monitos\nTerminal=true\nExec="${join(this.rootDir, 'monitos-linux.sh')}"\n`;
+      name = 'monoficina.desktop';
+      text = `[Desktop Entry]\n# ${mark}\nType=Application\nName=Monoficina\nTerminal=true\nExec="${join(this.rootDir, 'monoficina-linux.sh')}"\n`;
     }
     const file = join(desktop, name);
     if (!existsSync(dirname(file))) throw new HttpError(409, 'no_desktop', 'No encontramos tu escritorio.');
-    if (existsSync(file) && !readFileSync(file, 'utf8').includes(mark)) throw new HttpError(409, 'exists', `Ya tienes otro archivo llamado ${name} en el escritorio.`);
+    if (existsSync(file) && !OURS.test(readFileSync(file, 'utf8'))) throw new HttpError(409, 'exists', `Ya tienes otro archivo llamado ${name} en el escritorio.`);
     writeFileSync(file, text, { mode: 0o755 });
     return { file };
   }

@@ -1,8 +1,8 @@
-# Monitos
+# Monoficina
 
 Monta una oficina de agentes con la IA que ya usas. Cuentas tu proyecto, eliges al equipo y tu propia IA hace de PM: planea, reparte el trabajo entre especialistas y tú los ves trabajar como monitos en una oficina en pixel art.
 
-Monitos no incluye IA ni cobra por ella. Usa la tuya, con tu cuenta, y corre en tu equipo.
+Monoficina no incluye IA ni cobra por ella. Usa la tuya, con tu cuenta, y corre en tu equipo.
 
 ## Instalar
 
@@ -21,25 +21,25 @@ Necesitas [Node 24 o posterior](https://nodejs.org) y una IA que pueda leer arch
 
 3. Se abre el instalador en tu navegador: `http://localhost:4321/instalar/`. Sigue los cuatro pasos.
 
-Deja abierta la ventana de la terminal mientras uses Monitos. Para volver otro día basta con `npm run dev`, o con el acceso que puedes crear en tu escritorio desde el último paso.
+Deja abierta la ventana de la terminal mientras uses Monoficina. Para volver otro día basta con `npm run dev`, o con el acceso que puedes crear en tu escritorio desde el último paso.
 
 ### Pídeselo a tu IA
 
 Abre tu IA en la carpeta descargada y pega esto:
 
-> Instala y abre Monitos siguiendo el README. Cuando esté abierto, dime qué hacer en el navegador.
+> Instala y abre Monoficina siguiendo el README. Cuando esté abierta, dime qué hacer en el navegador.
 
 ### Sin usar la terminal (opcional)
 
-Si no tienes Node, estos archivos lo descargan de nodejs.org dentro de la carpeta, con tu permiso, y abren Monitos:
+Si no tienes Node, estos archivos lo descargan de nodejs.org dentro de la carpeta, con tu permiso, y abren Monoficina:
 
-- Mac: doble clic en `Monitos en Mac.command`. Si macOS lo bloquea por venir de internet, permítelo en Ajustes del Sistema → Privacidad y seguridad.
-- Windows: doble clic en `Monitos en Windows.bat`.
-- Linux: `bash monitos-linux.sh`.
+- Mac: doble clic en `Monoficina en Mac.command`. Si macOS lo bloquea por venir de internet, permítelo en Ajustes del Sistema → Privacidad y seguridad.
+- Windows: doble clic en `Monoficina en Windows.bat`.
+- Linux: `bash monoficina-linux.sh`.
 
 ## Cómo funciona
 
-1. **Tu IA.** Monitos busca las que tienes instaladas: Claude Code, Codex CLI, Antigravity CLI, Grok Build, OpenCode, Qwen Code y Gemini CLI. También puedes usar otra.
+1. **Tu IA.** Monoficina busca las que tienes instaladas: Claude Code, Codex CLI, Antigravity CLI, Grok Build, OpenCode, Qwen Code y Gemini CLI. También puedes usar otra.
 2. **Tu proyecto.** Lo cuentas con tus palabras y eliges una carpeta nueva o existente.
 3. **Tu equipo.** Sugiere los cargos que tu proyecto necesita para funcionar como una empresa, cada uno con el modelo más económico que suele bastarle. Tú quitas, sumas o inventas puestos.
 4. **Empezar.** Un botón abre tu IA. Lee las instrucciones, te presenta un plan y espera tu aprobación.
@@ -51,7 +51,7 @@ Si no tienes Node, estos archivos lo descargan de nodejs.org dentro de la carpet
 
 En la carpeta de tu proyecto se crea `.monitos/` (instrucciones y conexión) y, con Claude Code, el equipo en `.claude/agents/` y los avisos en `.claude/settings.local.json`. Se conserva lo que ya tengas ahí. No subas `.monitos/` a internet: contiene la llave de tu oficina.
 
-Si mueves la carpeta de Monitos, los proyectos ya conectados dejan de avisar.
+Si mueves la carpeta de Monoficina, los proyectos ya conectados dejan de avisar.
 
 ## Privacidad
 
@@ -74,12 +74,12 @@ Los modelos y precios de `data/` llevan fecha de verificación (`verifiedAt`): r
 
 Creado por [ManuelDeveloper](https://manueldeveloper.com).
 
-Si Monitos te sirve, puedes apoyarlo con una donación en [Ko-fi](https://ko-fi.com/manueldeveloper) o en [GitHub Sponsors](https://github.com/sponsors/manueldev3).
+Si Monoficina te sirve, puedes apoyarlo con una donación en [Ko-fi](https://ko-fi.com/manueldeveloper) o en [GitHub Sponsors](https://github.com/sponsors/manueldev3).
 
 **¿Quieres tu equipo de IA completo?** [Trabaja conmigo](https://manueldeveloper.com) y lo armamos a la medida de tu negocio.
 
 ## Licencia
 
-Gratis y de código abierto, con licencia [AGPL-3.0](LICENSE). Puedes usarlo, modificarlo y compartirlo. Si distribuyes una versión modificada o la ofreces por internet, debes compartir su código con la misma licencia y conservar el crédito visible al autor ([NOTICE](NOTICE)).
+Gratis y de código abierto, con licencia [AGPL-3.0](LICENSE). Puedes usarla, modificarla y compartirla. Si distribuyes una versión modificada o la ofreces por internet, debes compartir su código con la misma licencia y conservar el crédito visible al autor ([NOTICE](NOTICE)).
 
-Los proyectos que hagas con Monitos son tuyos: la licencia no se aplica a ellos.
+Los proyectos que hagas con Monoficina son tuyos: la licencia no se aplica a ellos.

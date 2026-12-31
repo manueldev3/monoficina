@@ -1,4 +1,4 @@
-// Instalador paso a paso. La persona elige; Monitos prepara la carpeta y abre su IA.
+// Instalador paso a paso. La persona elige; Monoficina prepara la carpeta y abre su IA.
 import { h, fill, toast, portrait, announce, extLink, prefs } from '/app/ui.js';
 import { api, setupApi, loadCatalog, liveSource } from '/app/api.js';
 import { creditLine, hireBlock } from '/app/credit.js';
@@ -22,7 +22,7 @@ const aiName = (id) => (id === 'otra' ? 'Otra IA' : state.ais.find((a) => a.id =
 function show(index, title, lead, body, foot) {
   fill(stepsEl, STEPS.map((s, i) => h('li', { class: i < index ? 'done' : null, 'aria-current': i === index ? 'step' : null }, `${i + 1}. ${s}`)));
   fill(root, h('h1', null, title), h('p', { class: 'lead' }, lead), h('div', { class: 'step-body' }, body), foot && h('div', { class: 'step-foot' }, foot));
-  document.title = `${title} · Monitos`;
+  document.title = `${title} · Monoficina`;
   if (!first) { main.focus({ preventScroll: true }); scrollTo(0, 0); announce(`Paso ${index + 1} de 4: ${title}`); }
   first = false;
 }
@@ -72,7 +72,7 @@ function stepAi() {
   drawLead();
   show(0, installed.length ? '¿Con qué IA vas a trabajar?' : 'Primero necesitas una IA',
     installed.length
-      ? 'Encontramos estas en tu equipo. Usarán tu propia cuenta: Monitos no incluye ninguna ni cobra por ellas.'
+      ? 'Encontramos estas en tu equipo. Usarán tu propia cuenta: Monoficina no incluye ninguna ni cobra por ellas.'
       : 'No encontramos ninguna conocida en este equipo. Instala una de la lista o usa la que ya tengas.',
     [
       h('ul', { class: 'choices' },
@@ -238,7 +238,7 @@ function stepStart(office, project) {
   const signal = h('p', { class: 'signal', role: 'status' }, 'Esperando a que llegue tu primer monito…');
   const shortcut = h('button', { type: 'button', class: 'btn', onclick: async () => {
     shortcut.disabled = true;
-    try { await setupApi.shortcut(); toast('Listo: verás "Monitos" en tu escritorio.'); } catch (err) { toast(err.message); shortcut.disabled = false; }
+    try { await setupApi.shortcut(); toast('Listo: verás "Monoficina" en tu escritorio.'); } catch (err) { toast(err.message); shortcut.disabled = false; }
   } }, 'Crear acceso en el escritorio');
   const url = `/app/#/oficina/${encodeURIComponent(office.id)}`;
   show(3, 'Tu oficina está lista', 'Abre tu IA para empezar. Te mostrará un plan para que lo apruebes antes de empezar.', [

@@ -26,8 +26,8 @@ function drawBar({ offices = [], currentId = null, section = null, token = null 
   const link = (href, name, label, active) => h('a', { href, class: 'bar-link', 'aria-current': active ? 'page' : null, 'aria-label': label, title: label },
     icon(name), h('span', null, label));
   fill(bar,
-    h('a', { href: '/', class: 'brand', 'aria-label': 'Monitos, página de inicio' },
-      h('img', { src: '/favicon.svg', width: 28, height: 28, alt: '' }), h('span', null, 'Monitos')),
+    h('a', { href: '/', class: 'brand', 'aria-label': 'Monoficina, página de inicio' },
+      h('img', { src: '/favicon.svg', width: 28, height: 28, alt: '' }), h('span', null, 'Monoficina')),
     picker,
     demo && h('p', { class: 'demo-tag' }, 'Demo: datos simulados'),
     h('nav', { class: 'bar-nav', 'aria-label': 'Principal' },
@@ -45,7 +45,7 @@ function show(view, title) {
   main.className = view.className || '';
   fill(main, view.el);
   leave = view.destroy || null;
-  document.title = `${title} · Monitos`;
+  document.title = `${title} · Monoficina`;
   if (!firstPaint) main.focus({ preventScroll: true });
   firstPaint = false;
   main.scrollTop = 0;

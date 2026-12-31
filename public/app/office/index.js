@@ -1,4 +1,4 @@
-// Motor de la oficina de Monitos (Canvas 2D). API pública en docs/CONTRATO.md.
+// Motor de la oficina de Monoficina (Canvas 2D). API pública en docs/CONTRATO.md.
 // El canvas debe tener su tamaño definido por CSS; aquí solo se ajusta su resolución interna.
 import { TILE as T, rng, hash, cleanAgent, cleanSeats, zoneFor, assignDesks, buildMap, pickSpot, findPath, simplifyPath, isFree } from './logic.js';
 import { Avatar, FX, FY, FW, FH, createAvatarCanvas } from './avatar.js';

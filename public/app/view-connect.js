@@ -114,7 +114,7 @@ export function connectView({ data, source, health, seatId, gone }) {
         h('input', { type: 'text', id: 'project-dir', value: target.projectDir, placeholder: windows ? 'C:\\proyectos\\mi-app' : '/Users/tu-nombre/mi-app', autocomplete: 'off', spellcheck: 'false',
           oninput: (e) => { target.projectDir = e.target.value; drawSnippet(); } })),
       h('section', null, h('h3', null, 'Copia y pega'),
-        manual && h('p', { class: 'honest' }, `Monitos no trae un conector automático para ${target.kind.name}: tendrás que enviar los avisos desde tu propio programa o sus extensiones.`),
+        manual && h('p', { class: 'honest' }, `Monoficina no trae un conector automático para ${target.kind.name}: tendrás que enviar los avisos desde tu propio programa o sus extensiones.`),
         howTo[target.connector]()));
     drawSnippet();
   }
@@ -171,7 +171,7 @@ export function connectView({ data, source, health, seatId, gone }) {
     signal.classList.toggle('arrived', Boolean(agent));
     if (!agent) {
       fill(signal, h('span', { class: 'pulse', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
-        h('div', null, h('strong', null, live === 'retrying' ? 'Se perdió la conexión con Monitos. Reconectando…' : 'Esperando la primera señal…'),
+        h('div', null, h('strong', null, live === 'retrying' ? 'Se perdió la conexión con Monoficina. Reconectando…' : 'Esperando la primera señal…'),
           h('span', { class: 'muted' }, 'Esto cambia solo en cuanto tu agente envíe un aviso.')));
       return;
     }
@@ -205,10 +205,10 @@ export function connectView({ data, source, health, seatId, gone }) {
   const list = (items) => h('ul', null, items.map((t) => h('li', null, t)));
   const el = h('div', { class: 'connect' },
     h('header', { class: 'page-head' }, h('h1', null, `Conectar agentes a ${office.name}`),
-      h('p', null, 'Tus agentes avisan qué están haciendo y Monitos lo muestra. Desde la oficina nadie les da órdenes.')),
+      h('p', null, 'Tus agentes avisan qué están haciendo y Monoficina lo muestra. Desde la oficina nadie les da órdenes.')),
     h('div', { class: 'connect-cols' }, h('aside', { class: 'guide' }, progress, nav, h('a', { href: officeHref }, 'Volver a la oficina')),
       h('div', { class: 'guide' }, guide,
-        h('section', { class: 'privacy', 'aria-labelledby': 'privacy-title' }, h('h3', { id: 'privacy-title' }, 'Qué sabe Monitos de tu agente'),
+        h('section', { class: 'privacy', 'aria-labelledby': 'privacy-title' }, h('h3', { id: 'privacy-title' }, 'Qué sabe Monoficina de tu agente'),
           h('div', { class: 'privacy-cols' },
             h('div', null, h('strong', null, 'Recibe'), list(['Nombre, rol y modelo', 'Qué hace y con qué herramienta', 'Nombre del archivo, sin su ruta', 'Cantidad de tokens, si el agente la informa'])),
             h('div', { class: 'not' }, h('strong', null, 'No recibe'), list(['Tus mensajes ni las respuestas', 'Código ni contenido de archivos', 'Comandos completos ni sus resultados', 'Claves de tus proveedores']))),

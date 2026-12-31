@@ -1,4 +1,4 @@
-// Recomendador de Monitos: puro, determinista y sin red. Sirve en navegador y en Node.
+// Recomendador de Monoficina: puro, determinista y sin red. Sirve en navegador y en Node.
 
 export const PROJECT_TYPES = [
   { id: 'web', label: 'App web o SaaS' },

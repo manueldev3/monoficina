@@ -1,4 +1,4 @@
-"""SDK de Monitos para Python 3.9+, solo biblioteca estándar.
+"""SDK de Monoficina para Python 3.9+, solo biblioteca estándar.
 
     import monitos
 
@@ -8,7 +8,7 @@
     agent.tool_end("buscador", tokens={"input": 1200, "output": 300})
     agent.done()
 
-No bloquea ni lanza errores: si Monitos está cerrado, tu programa sigue igual.
+No bloquea ni lanza errores: si Monoficina está cerrada, tu programa sigue igual.
 Lo pendiente se envía al salir (espera máxima: 2 segundos).
 Manda solo metadatos: nunca pongas prompts, respuestas ni secretos en `detail`.
 """

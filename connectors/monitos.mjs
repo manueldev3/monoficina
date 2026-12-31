@@ -1,4 +1,4 @@
-// SDK de Monitos para Node (18+), sin dependencias.
+// SDK de Monoficina para Node (18+), sin dependencias.
 //
 //   import { connect } from './monitos.mjs';
 //   const agent = connect({ token: 'mon_...', id: 'investigador', name: 'Investigador', role: 'researcher' });
@@ -7,7 +7,7 @@
 //   agent.toolEnd('buscador', { tokens: { input: 1200, output: 300 } });
 //   agent.done();
 //
-// No bloquea ni lanza errores: si Monitos está cerrado, tu programa sigue igual.
+// No bloquea ni lanza errores: si Monoficina está cerrada, tu programa sigue igual.
 // Manda solo metadatos: nunca pongas prompts, respuestas ni secretos en `detail`.
 
 const MAX_QUEUE = 500;
@@ -124,7 +124,7 @@ class Agent {
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       await res.arrayBuffer();
-      this.lastError = res.ok ? null : new Error(`Monitos respondió ${res.status}`);
+      this.lastError = res.ok ? null : new Error(`Monoficina respondió ${res.status}`);
       return res.status === 429 || res.status >= 500;
     } catch (err) {
       this.lastError = err;

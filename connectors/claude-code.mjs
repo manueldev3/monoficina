@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Conector de Claude Code para Monitos. Lo ejecutan los hooks de Claude Code.
+// Conector de Claude Code para Monoficina. Lo ejecutan los hooks de Claude Code.
 //
-// Lee el JSON del hook por stdin y manda a TU servidor de Monitos solo metadatos:
+// Lee el JSON del hook por stdin y manda a TU servidor de Monoficina solo metadatos:
 // tipo de evento, nombre de la herramienta, nombre base del archivo y, en Bash, el
 // nombre del programa si está en una lista conocida. Nunca prompts, respuestas,
 // contenido, comandos ni rutas. No escribe nada en pantalla y siempre termina con 0.

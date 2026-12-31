@@ -25,7 +25,7 @@ async function main() {
   const type = TYPES[plain(verb)];
   if (!type) return console.log(`Uso: aviso.mjs <${Object.keys(TYPES).join('|')}> <puesto> [actividad] "frase corta"`);
   const config = findConfig();
-  if (!config) return console.log('No hay una oficina de Monitos en esta carpeta.');
+  if (!config) return console.log('No hay una oficina de Monoficina en esta carpeta.');
   const seat = Object.hasOwn(config.seats, code ?? '') ? config.seats[code] : null;
   if (!seat) return console.log(`Puesto desconocido. Usa uno de: ${Object.keys(config.seats).join(', ')}`);
   const activity = type === 'tool.start' ? ACTIVITIES[plain(rest[0])] : undefined;
@@ -42,4 +42,4 @@ async function main() {
   });
   console.log(res.ok ? 'Aviso recibido.' : 'La oficina no aceptó el aviso; sigue con tu trabajo.');
 }
-main().catch(() => console.log('Monitos no está abierto; sigue con tu trabajo.')).finally(() => { process.exitCode = 0; });
+main().catch(() => console.log('Monoficina no está abierta; sigue con tu trabajo.')).finally(() => { process.exitCode = 0; });

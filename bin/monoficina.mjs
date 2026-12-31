@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Punto de entrada del doble clic: abre Monitos, o la ventana que ya estaba abierta.
+// Punto de entrada del doble clic: abre Monoficina, o la ventana que ya estaba abierta.
 import { spawn } from 'node:child_process';
 import { resolve } from 'node:path';
 import { createMonitosServer } from '../server/app.js';
@@ -30,28 +30,28 @@ for (let p = FIRST; p < FIRST + 10 && port === null; p += 1) {
   } catch (err) {
     if (err.code !== 'EADDRINUSE') throw err;
     if (await alreadyOpen(p)) {
-      console.log(`\n  Monitos ya estaba abierto: http://localhost:${p}/app/\n  Puedes cerrar esta ventana.\n`);
+      console.log(`\n  Monoficina ya estaba abierta: http://localhost:${p}/app/\n  Puedes cerrar esta ventana.\n`);
       openBrowser(`http://localhost:${p}/app/`);
       process.exit(0);
     }
   }
 }
 if (port === null) {
-  console.error('\n  No encontramos un puerto libre para Monitos. Reinicia tu equipo y vuelve a intentarlo.\n');
+  console.error('\n  No encontramos un puerto libre para Monoficina. Reinicia tu equipo y vuelve a intentarlo.\n');
   process.exit(1);
 }
 
 const base = `http://localhost:${port}`;
 const url = app.store.list().length ? `${base}/app/` : `${base}/instalar/`;
 console.log(`
-  Monitos está abierto
+  Monoficina está abierta
 
   Se abre solo en tu navegador. Si no aparece, copia esta dirección:
   ${url}
 
   Instalador paso a paso:  ${base}/instalar/
 
-  Deja esta ventana abierta mientras uses Monitos. Para salir, ciérrala.
+  Deja esta ventana abierta mientras uses Monoficina. Para salir, ciérrala.
 `);
 openBrowser(url);
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(signal, async () => { await app.close(); process.exit(0); });

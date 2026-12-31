@@ -15,9 +15,9 @@ function Test-Node($path) {
 function Get-Node {
   $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64' -or $env:PROCESSOR_ARCHITEW6432 -eq 'ARM64') { 'arm64' } else { 'x64' }
   Write-Host ''
-  Write-Host '  A tu equipo le falta Node.js, el motor que usa Monitos.'
+  Write-Host '  A tu equipo le falta Node.js, el motor que usa Monoficina.'
   Write-Host '  Podemos descargar la versión oficial de nodejs.org (unos 40 MB) y guardarla'
-  Write-Host '  dentro de la carpeta de Monitos, sin tocar el resto de tu equipo.'
+  Write-Host '  dentro de la carpeta de Monoficina, sin tocar el resto de tu equipo.'
   Write-Host ''
   $answer = Read-Host '  ¿Descargarla ahora? [S/n]'
   if ($answer -match '^[nN]') { throw 'No se descargó nada. También puedes instalar Node 24 desde https://nodejs.org' }
@@ -54,7 +54,7 @@ try {
     if (-not (Test-Node $local)) { throw 'Node se descargó, pero no funciona en este equipo. Instala Node 24 desde https://nodejs.org' }
     $node = $local
   }
-  & $node 'bin\monitos.mjs'
+  & $node 'bin\monoficina.mjs'
   exit $LASTEXITCODE
 } catch {
   Write-Host ''

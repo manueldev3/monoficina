@@ -13,7 +13,7 @@ async function request(method, path, body, headers) {
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError(0, 'No hay respuesta del servidor de Monitos. Revisa que su ventana siga abierta.');
+    throw new ApiError(0, 'No hay respuesta del servidor de Monoficina. Revisa que su ventana siga abierta.');
   }
   if (res.status === 204) return null;
   const data = await res.json().catch(() => null);
@@ -35,7 +35,7 @@ export const api = {
 };
 
 const local = (path, body) => request('POST', `/api/setup/${path}`, body, { 'X-Monitos': '1' });
-/** Instalación guiada: solo existe cuando Monitos corre en este equipo. */
+/** Instalación guiada: solo existe cuando Monoficina corre en este equipo. */
 export const setupApi = {
   status: () => request('GET', '/api/setup/status'),
   project: async (officeId) => (await request('GET', `/api/setup/project/${encodeURIComponent(officeId)}`)).project,

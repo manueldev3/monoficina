@@ -175,7 +175,7 @@ export function createMonitosServer({
       // Estas rutas abren programas y escriben archivos. La cabecera propia obliga al navegador
       // a pedir permiso (preflight), que aquí nunca se concede a otra página.
       if (method !== 'GET' && (req.headers['x-monitos'] !== '1' || !/^application\/json\b/.test(req.headers['content-type'] ?? ''))) {
-        throw new HttpError(403, 'forbidden_origin', 'Usa el instalador de Monitos.');
+        throw new HttpError(403, 'forbidden_origin', 'Usa el instalador de Monoficina.');
       }
       if (id === 'status' && parts.length === 2) { route(['GET']); return sendJson(res, 200, await setup.status()); }
       if (id === 'project' && parts.length === 3) { route(['GET']); return sendJson(res, 200, setup.project(sub)); }

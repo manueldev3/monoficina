@@ -269,7 +269,7 @@ for (const [label, command, args, kind] of SDKS) {
     assert.deepEqual([agent.name, agent.role, agent.kind, agent.state, agent.tasksDone, agent.errors, agent.tokens], ['Nodo', 'data', kind, 'offline', 1, 1, { input: 10, output: 5 }]);
   });
 
-  test(`SDK ${label}: con Monitos cerrado, sin token o con datos raros no rompe al anfitrión`, async () => {
+  test(`SDK ${label}: con Monoficina cerrada, sin token o con datos raros no rompe al anfitrión`, async () => {
     for (const env of [{ MONITOS_URL: 'http://127.0.0.1:1', MONITOS_TOKEN: 't' }, { MONITOS_URL: 'nada', MONITOS_TOKEN: 't' }, { MONITOS_URL: url }, { MONITOS_URL: url, MONITOS_TOKEN: 'malo' }]) {
       const res = await run(command, args, { env });
       assert.deepEqual([res.code, res.stdout.trim(), res.stderr], [0, 'fin', ''], JSON.stringify(env));

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const CONNECTOR = join(dirname(fileURLToPath(import.meta.url)), 'claude-code.mjs');
-const HELP = `Conecta un proyecto de Claude Code con Monitos.
+const HELP = `Conecta un proyecto de Claude Code con Monoficina.
 
   node claude-code-setup.mjs --token <token> [--url http://127.0.0.1:4321] [--role developer] [--name "Claude Code"]
 
@@ -52,7 +52,7 @@ export function buildHooks({ url, token, role, name, config, withInterrupt = fal
 const isOurs = (hook) => [hook?.command, ...(Array.isArray(hook?.args) ? hook.args : [])]
   .some((part) => typeof part === 'string' && /connectors[\\/]claude-code\.mjs/.test(part));
 
-/** Quita la instalación anterior de Monitos y agrega la nueva; lo demás queda intacto. */
+/** Quita la instalación anterior de Monoficina y agrega la nueva; lo demás queda intacto. */
 export function mergeSettings(settings, hooks) {
   const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
   if (!isObject(settings)) throw new Error('el archivo no contiene un objeto JSON');
@@ -127,7 +127,7 @@ function main() {
     },
   });
   if (values.help) { console.log(HELP); return; }
-  if (!values.token) throw new Error('Falta --token. Cópialo desde tu oficina en Monitos.');
+  if (!values.token) throw new Error('Falta --token. Cópialo desde tu oficina en Monoficina.');
   if (!/^https?:$/.test(URL.parse(values.url)?.protocol ?? '')) throw new Error(`--url no es una dirección http(s) válida: ${values.url}`);
 
   const hooks = buildHooks({ ...values, withInterrupt: values['with-interrupt'] });

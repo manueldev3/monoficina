@@ -1,4 +1,4 @@
-# Monitos — PRD (v0.2)
+# Monoficina — PRD (v0.2)
 
 **Qué es.** Un repo que cualquiera instala para montar una oficina de agentes con su propia IA. La IA principal hace de PM y reparte el trabajo entre especialistas, que se ven como monitos en una oficina en pixel art (estilo Gather).
 **Qué no es.** No vende ni aloja IA. Prepara la carpeta del proyecto y abre la IA de la persona en una terminal visible; el trabajo, los permisos y el costo son de esa IA. Después solo observa.

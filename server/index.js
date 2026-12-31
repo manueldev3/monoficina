@@ -13,10 +13,10 @@ const app = createMonitosServer({
 });
 
 try {
-  console.log(`Monitos está abierto en http://localhost:${await app.listen(port)}`);
+  console.log(`Monoficina está abierta en http://localhost:${await app.listen(port)}`);
 } catch (err) {
   if (err.code === 'EADDRINUSE') {
-    console.error(`El puerto ${port} ya está ocupado. ¿Monitos ya está abierto? Si no, usa otro: PORT=${port === 4321 ? 4322 : 4321} npm start`);
+    console.error(`El puerto ${port} ya está ocupado. ¿Monoficina ya está abierta? Si no, usa otro: PORT=${port === 4321 ? 4322 : 4321} npm start`);
   } else {
     console.error(`No se pudo abrir el puerto ${port}: ${err.message}`);
   }

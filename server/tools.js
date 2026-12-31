@@ -1,4 +1,4 @@
-// IAs que Monitos sabe reconocer y abrir. Lista cerrada: el navegador solo manda el id,
+// IAs que Monoficina sabe reconocer y abrir. Lista cerrada: el navegador solo manda el id,
 // nunca un comando. `start` recibe la frase inicial solo donde está documentado o es estable;
 // en las demás la persona la pega.
 import { execFile, spawn } from 'node:child_process';

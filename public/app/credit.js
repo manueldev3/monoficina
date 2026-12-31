@@ -11,5 +11,5 @@ export const creditLine = () => h('p', { class: 'credit' },
 /** Invitación a contratar al autor; va donde la persona ya vio funcionar su oficina. */
 export const hireBlock = () => h('aside', { class: 'hire', 'aria-labelledby': 'hire-title' },
   h('h2', { id: 'hire-title' }, '¿Quieres tu equipo de IA completo?'),
-  h('p', null, `${AUTHOR.name}, quien creó Monitos, puede armarlo contigo, a la medida de tu negocio.`),
+  h('p', null, `${AUTHOR.name}, quien creó Monoficina, puede armarlo contigo, a la medida de tu negocio.`),
   extLink(AUTHOR.url, 'Trabajar conmigo', 'btn'));

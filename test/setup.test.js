@@ -45,7 +45,7 @@ test('setup: prepara la carpeta, el equipo elegido y los avisos', async () => {
   const { status, json } = await call('POST', '/api/setup/project', body());
   assert.equal(status, 201);
   const { folder, ais } = json.project;
-  assert.equal(folder, join(home, 'Monitos', 'panaderia-nandu'));
+  assert.equal(folder, join(home, 'Monoficina', 'panaderia-nandu'));
   assert.deepEqual(ais.map((a) => a.id), ['claude', 'codex']);
   assert.deepEqual(json.office.seats.map((s) => s.label), ['PM', 'Desarrollo web', 'Pruebas', 'Pagos']);
 
@@ -153,7 +153,7 @@ test('aviso: cualquier IA puede mover a su monito', async () => {
   }
   await app.close();
   open.splice(open.indexOf(app), 1);
-  assert.deepEqual(await exec([tool, 'termina', 'dev'], folder), { code: 0, stdout: 'Monitos no está abierto; sigue con tu trabajo.\n' });
+  assert.deepEqual(await exec([tool, 'termina', 'dev'], folder), { code: 0, stdout: 'Monoficina no está abierta; sigue con tu trabajo.\n' });
 });
 
 test('hooks: cada subagente del equipo ocupa su puesto', () => {

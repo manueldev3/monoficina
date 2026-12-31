@@ -26,10 +26,10 @@ download_node() {
   case "$(uname -m)" in arm64|aarch64) arch=arm64 ;; x86_64) arch=x64 ;; *) fail "Este procesador no es compatible. Instala Node 24 desde https://nodejs.org" ;; esac
   # Una terminal bajo Rosetta dice x86_64 en un Mac con chip de Apple.
   [ "$os" = darwin ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ] && arch=arm64
-  printf '\n  A tu equipo le falta Node.js, el motor que usa Monitos.\n'
-  printf '  Podemos descargar la versión oficial de nodejs.org (unos 50 MB) y guardarla\n  dentro de la carpeta de Monitos, sin tocar el resto de tu equipo.\n\n'
+  printf '\n  A tu equipo le falta Node.js, el motor que usa Monoficina.\n'
+  printf '  Podemos descargar la versión oficial de nodejs.org (unos 50 MB) y guardarla\n  dentro de la carpeta de Monoficina, sin tocar el resto de tu equipo.\n\n'
   read -r -p "  ¿Descargarla ahora? [S/n] " answer || fail "No se descargó nada."
-  case "$answer" in [nN]*) fail "No se descargó nada. También puedes instalar Node 24 desde https://nodejs.org y volver a abrir Monitos." ;; esac
+  case "$answer" in [nN]*) fail "No se descargó nada. También puedes instalar Node 24 desde https://nodejs.org y volver a abrir Monoficina." ;; esac
 
   tmp="$(mktemp -d)" || fail "No hay espacio temporal disponible."
   trap 'rm -rf "$tmp"' EXIT
@@ -42,11 +42,11 @@ download_node() {
   if command -v shasum >/dev/null; then actual="$(shasum -a 256 "$tmp/$file")"; else actual="$(sha256sum "$tmp/$file")"; fi
   [ "${actual%% *}" = "${line%% *}" ] || fail "El archivo descargado no coincide con el oficial. No se instaló nada."
   mkdir "$tmp/node" && tar -xzf "$tmp/$file" -C "$tmp/node" --strip-components 1 || fail "No pudimos abrir el archivo descargado."
-  mkdir -p "$ROOT/.runtime" && rm -rf "$ROOT/.runtime/node" && mv "$tmp/node" "$ROOT/.runtime/node" || fail "No pudimos guardar Node en la carpeta de Monitos."
+  mkdir -p "$ROOT/.runtime" && rm -rf "$ROOT/.runtime/node" && mv "$tmp/node" "$ROOT/.runtime/node" || fail "No pudimos guardar Node en la carpeta de Monoficina."
   rm -rf "$tmp"
   good "$LOCAL" || fail "Node se descargó, pero no funciona en este equipo. Instala Node 24 desde https://nodejs.org"
   NODE="$LOCAL"
 }
 
 find_node || download_node
-exec "$NODE" bin/monitos.mjs
+exec "$NODE" bin/monoficina.mjs
