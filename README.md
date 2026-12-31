@@ -1,5 +1,9 @@
 # Monoficina
 
+![Oficina en pixel art con seis agentes que investigan, diseñan, escriben código y hacen pruebas. A la derecha, la lista de lo que hace cada uno.](docs/oficina.jpg)
+
+*La oficina de demostración, con datos simulados.*
+
 Monta una oficina de agentes con la IA que ya usas. Cuentas tu proyecto, eliges al equipo y tu propia IA hace de PM: planea, reparte el trabajo entre especialistas y tú los ves trabajar como monitos en una oficina en pixel art.
 
 Monoficina no incluye IA ni cobra por ella. Usa la tuya, con tu cuenta, y corre en tu equipo.
