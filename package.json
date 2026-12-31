@@ -2,6 +2,9 @@
   "name": "monitos",
   "version": "0.2.0",
   "description": "Oficina virtual en pixel art para ver trabajar a los agentes de IA que ya tienes.",
+  "license": "AGPL-3.0-only",
+  "author": "ManuelDeveloper (https://manueldeveloper.com)",
+  "homepage": "https://manueldeveloper.com",
   "private": true,
   "type": "module",
   "engines": {

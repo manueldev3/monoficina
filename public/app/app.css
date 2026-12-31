@@ -330,3 +330,6 @@ dialog form { display: grid; gap: 16px; }
 .pane-open { padding: 12px 16px 20px; border-top: 1px solid var(--line); }
 .pane-open summary { font-weight: 700; padding: 4px 0; }
 .pane-open .open-ai { border: 0; padding: 12px 0 0; }
+
+.credit { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+.credit a { color: inherit; }

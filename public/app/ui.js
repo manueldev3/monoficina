@@ -163,9 +163,9 @@ export function safeUrl(value) {
   } catch { return null; }
 }
 
-export function extLink(url, label) {
+export function extLink(url, label, className = null) {
   const href = safeUrl(url);
-  return href ? h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, label) : h('span', null, label);
+  return href ? h('a', { href, target: '_blank', rel: 'noopener noreferrer', class: className }, label) : h('span', null, label);
 }
 
 let toastTimer;

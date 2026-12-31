@@ -4,6 +4,7 @@ import {
 } from './ui.js';
 import { api, setupApi, loadCatalog } from './api.js';
 import { openAiBlock } from './open-ai.js';
+import { creditLine } from './credit.js';
 import { freeSeats } from './seats.js';
 
 const ORDER = { error: 0, waiting: 0, working: 1, talking: 1, thinking: 1, idle: 2, offline: 3 };
@@ -59,14 +60,16 @@ export function officeView({ source, data = null, demo = false, gone = () => {} 
   const activity = h('ol', { class: 'activity' });
   const listPane = h('div', { class: 'pane' }, waitingBox,
     h('section', { 'aria-labelledby': 'agents-title' }, agentTitle, agentList), seatsBox,
-    h('section', { 'aria-labelledby': 'activity-title' }, h('h2', { id: 'activity-title' }, 'Actividad reciente'), activity));
+    h('section', { 'aria-labelledby': 'activity-title' }, h('h2', { id: 'activity-title' }, 'Actividad reciente'), activity), creditLine());
   if (!demo && office) {
     setupApi.project(office.id).then((project) => {
       if (!project || destroyed) return;
       guided = true;
+      fill(empty, h('p', null, h('strong', null, 'Tu equipo está listo.'), ' Abre tu IA y verás entrar al PM por la puerta.'),
+        h('a', { class: 'btn primary', href: `/instalar/#listo/${office.id}` }, 'Abrir mi IA'));
       engine?.setOffice({ ...office, guided });
       queue();
-      listPane.append(h('details', { class: 'pane-open' }, h('summary', null, 'Abrir mi IA'),
+      listPane.lastElementChild.before(h('details', { class: 'pane-open' }, h('summary', null, 'Abrir mi IA'),
         h('div', { class: 'open-list' }, project.ais.map((ai) => openAiBlock(office.id, project, ai)))));
     }).catch(() => {});
   }

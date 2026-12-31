@@ -1,6 +1,7 @@
 // Instalador paso a paso. La persona elige; Monitos prepara la carpeta y abre su IA.
 import { h, fill, toast, portrait, announce, extLink, prefs } from '/app/ui.js';
 import { api, setupApi, loadCatalog, liveSource } from '/app/api.js';
+import { creditLine, hireBlock } from '/app/credit.js';
 import { openAiBlock } from '/app/open-ai.js';
 import { AREAS, areaOf, economicModel, specialistsFor } from '/shared/specialists.js';
 
@@ -246,6 +247,7 @@ function stepStart(office, project) {
     signal,
     h('p', { class: 'muted small path' }, 'Carpeta del proyecto: ', h('code', null, project.folder)),
   ], [shortcut, h('a', { class: 'btn', href: url }, 'Ver mi oficina')]);
+  root.append(hireBlock(), creditLine());
   const arrived = (agents) => {
     const a = agents.find((x) => x.state !== 'offline');
     if (a) { signal.textContent = `${a.name} ya entró a la oficina.`; signal.classList.add('here'); }

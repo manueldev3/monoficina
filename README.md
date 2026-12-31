@@ -65,6 +65,21 @@ Sin dependencias ni compilación. `npm test` ejecuta las pruebas y `npm run serv
 - `connectors/` Claude Code, avisador universal, Node, Python y HTTP ([guía](connectors/README.md))
 - `public/` página, instalador y aplicación · `public/app/office/` motor de la oficina
 - `data/` y `shared/` catálogo, plantillas, especialistas y recomendador
+- `shared/author.js` crédito y enlaces de donación y código
 - `docs/` PRD, contrato técnico y marketing
 
 Los modelos y precios de `data/` llevan fecha de verificación (`verifiedAt`): revísalos de vez en cuando.
+
+## Autor
+
+Creado por [ManuelDeveloper](https://manueldeveloper.com).
+
+Si Monitos te sirve, puedes [invitarme un café](https://buymeacoffee.com/manueldev3r).
+
+**¿Quieres tu equipo de IA completo?** [Trabaja conmigo](https://manueldeveloper.com) y lo armamos a la medida de tu negocio.
+
+## Licencia
+
+Gratis y de código abierto, con licencia [AGPL-3.0](LICENSE). Puedes usarlo, modificarlo y compartirlo. Si distribuyes una versión modificada o la ofreces por internet, debes compartir su código con la misma licencia y conservar el crédito visible al autor ([NOTICE](NOTICE)).
+
+Los proyectos que hagas con Monitos son tuyos: la licencia no se aplica a ellos.

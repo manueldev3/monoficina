@@ -228,3 +228,10 @@ body::before { content: ""; position: absolute; inset: 0 0 auto; height: 640px; 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Autor */
+.hire-band { background: var(--wood); padding-block: 56px; }
+.hire-band .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 48px; }
+.hire-band p { margin-top: 10px; max-width: 38em; }
+.foot p + p { margin-top: 8px; }
+.foot a { color: inherit; }
