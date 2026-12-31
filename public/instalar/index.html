@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Instalar · Monitos</title>
+  <meta name="description" content="Monta tu oficina de agentes paso a paso con la IA que ya usas.">
+  <meta name="theme-color" content="#1d2440">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/app/app.css">
+  <link rel="stylesheet" href="/instalar/instalar.css">
+  <script type="module" src="/instalar/instalar.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a href="/" class="brand" aria-label="Monitos, página de inicio"><img src="/favicon.svg" width="28" height="28" alt=""><span>Monitos</span></a>
+    <nav class="bar-nav" aria-label="Principal"><a class="bar-link" href="/app/#/demo">Ver demo</a></nav>
+  </header>
+  <main id="main" class="page setup" tabindex="-1">
+    <ol class="steps" id="steps" aria-label="Pasos"></ol>
+    <div id="step"><p class="loading">Buscando las IA de tu equipo…</p></div>
+  </main>
+  <div class="sr" id="live" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><p class="loading">El instalador necesita JavaScript.</p></noscript>
+</body>
+</html>

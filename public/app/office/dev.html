@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monitos · Banco de pruebas de la oficina</title>
+<link rel="stylesheet" href="dev.css">
+<script type="module" src="dev.js"></script>
+</head>
+<body>
+<header>
+  <strong>Banco de pruebas: datos simulados</strong>
+  <label>Agentes <input id="count" type="number" min="0" max="60" value="6"></label>
+  <label>Escritorios <input id="seats" type="number" min="0" max="60" value="8"></label>
+  <button id="apply">Aplicar</button>
+  <label><input id="auto" type="checkbox"> Vida automática</label>
+  <span id="states"></span>
+  <button id="add">Entra uno</button><button id="remove">Quitar</button><button id="burst">Ráfaga</button>
+  <button id="in">+</button><button id="out">−</button><button id="reset">Ajustar</button><button id="follow">Seguir</button>
+  <output id="info"></output>
+</header>
+<main><canvas id="office" aria-label="Oficina simulada"></canvas></main>
+<aside id="avatars"></aside>
+</body>
+</html>

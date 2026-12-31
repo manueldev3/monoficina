@@ -1,0 +1,19 @@
+/* Monitos: valores compartidos por la landing y la app. */
+:root {
+  --ink: #1d2440;
+  --ink-soft: #59617f;
+  --paper: #f3f6fb;
+  --surface: #ffffff;
+  --line: #d6dceb;
+  --banana: #ffc931;
+  --working: #1f8a57;
+  --thinking: #2f6fe0;
+  --talking: #7d4fd0;
+  --waiting: #c75d0a;
+  --error: #cf3535;
+  --idle: #6b7391;
+  --offline: #9aa1b8;
+  --radius: 6px;
+  --font: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}

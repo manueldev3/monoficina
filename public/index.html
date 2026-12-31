@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitos: mira trabajar a tus agentes de IA en una oficina</title>
+<meta name="description" content="Conecta los agentes de IA que ya tienes y míralos trabajar como monitos en una oficina en pixel art. Corre en tu equipo, con tu propia cuenta.">
+<meta name="theme-color" content="#cbe6f7">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_419">
+<meta property="og:site_name" content="Monitos">
+<meta property="og:title" content="Monitos: mira trabajar a tus agentes de IA en una oficina">
+<meta property="og:description" content="Conecta los agentes que ya tienes y mira de un vistazo quién trabaja, quién se atoró y quién te espera.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/landing.css">
+<script type="module" src="/landing.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top wrap">
+  <a class="brand" href="/" aria-label="Monitos, inicio">
+    <img src="/favicon.svg" alt="" width="32" height="32">
+    <svg class="wordmark" viewBox="0 0 31 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM16 0h1v1h-1zM16 2h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM16 6h1v1h-1zM19 0h1v1h-1zM19 1h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM19 3h1v1h-1zM19 4h1v1h-1zM19 5h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM22 3h1v1h-1zM25 3h1v1h-1zM22 4h1v1h-1zM25 4h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM27 3h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 5h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1z"/></svg>
+  </a>
+  <nav aria-label="Principal">
+    <a class="nav-link" href="#leer">Cómo se lee</a>
+    <a class="nav-link" href="#equipo">Plantillas</a>
+    <a class="nav-link" href="#conectar">Conectar</a>
+    <a class="nav-link" href="#privacidad">Privacidad</a>
+    <a class="nav-app" href="/app/">Abrir la app</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="hero" aria-labelledby="titulo">
+    <svg class="cloud cloud-a" viewBox="0 0 22 8" aria-hidden="true"><path d="M6 0h7v2h4v2h3v2h2v2H0V6h2V4h2V2h2z"/></svg>
+    <svg class="cloud cloud-b" viewBox="0 0 22 8" aria-hidden="true"><path d="M9 0h5v2h5v2h2v2h1v2H0V6h3V4h3V2h3z"/></svg>
+    <div class="wrap hero-copy">
+      <h1 id="titulo">Mira trabajar a tus agentes de IA</h1>
+      <div class="hero-side">
+        <p>Cuentas tu proyecto, eliges al equipo y tu propia IA lo dirige. Cada agente aparece como un monito en tu oficina. Sabes quién trabaja, quién se atoró y quién te espera.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="/instalar/">Montar mi oficina</a>
+          <a class="btn" href="/app/#/demo">Ver demo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <figure class="window">
+        <div class="stage" id="stage">
+          <canvas id="office" role="img" aria-label="Oficina en pixel art con seis agentes simulados que trabajan, leen, conversan y piden ayuda"></canvas>
+          <div class="stage-note" id="stage-note">
+            <p id="stage-text">Aquí se mueve la oficina. Para verla, activa JavaScript.</p>
+          </div>
+        </div>
+        <figcaption class="sill">
+          <strong class="demo-tag">Demo: datos simulados</strong>
+          <span class="now" id="now"></span>
+          <button class="pause" id="pause" type="button" hidden>Pausar</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section wrap" id="leer" aria-labelledby="t-leer">
+    <div class="intro">
+      <h2 id="t-leer">El lugar te dice qué está pasando</h2>
+      <p>Cada monito cambia de lugar cuando su agente manda una señal, así que basta con ver dónde está. Los que están libres se quedan por la cafetería.</p>
+    </div>
+
+    <ul class="plan">
+      <li class="room r-biblio"><span class="who" data-id="nora" data-role="researcher"></span><div><h3>Biblioteca</h3><p>Lee archivos o investiga.</p><p class="st working">Trabajando</p></div></li>
+      <li class="room r-pizarra"><span class="who" data-id="maya" data-role="designer"></span><div><h3>Pizarra</h3><p>Diseña o planea.</p><p class="st working">Trabajando</p></div></li>
+      <li class="room r-serv"><span class="who" data-id="teo" data-role="qa"></span><div><h3>Servidores</h3><p>Usa la terminal o corre pruebas.</p><p class="st working">Trabajando</p></div></li>
+      <li class="room r-escr">
+        <h3>Escritorios</h3>
+        <div class="pair"><span class="who" data-id="ivo" data-role="frontend"></span><div><p>Piensa el siguiente paso, escribe o programa.</p><p class="st thinking">Pensando o trabajando</p></div></div>
+        <div class="pair"><span class="who" data-id="lia" data-role="backend"></span><div><p>Sale humo: algo falló y conviene revisar.</p><p class="st error">Con error</p></div></div>
+      </li>
+      <li class="room r-junta"><span class="who who-two" data-id="beto" data-role="planner" data-id2="uma" data-role2="writer"></span><div><h3>Sala de juntas</h3><p>Le pasa un mensaje a otro agente.</p><p class="st talking">Conversando</p></div></li>
+      <li class="room r-recep"><span class="who" data-id="sol" data-role="support"></span><div><h3>Recepción</h3><p>Levanta la mano: necesita que le respondas para seguir.</p><p class="st waiting">Te espera</p></div></li>
+      <li class="room r-cafe"><span class="who" data-id="gil" data-role="generalist"></span><div><h3>Cafetería</h3><p>Terminó su tarea y está libre.</p><p class="st idle">En pausa</p></div></li>
+      <li class="room r-puerta"><div><h3>Puerta</h3><p>Se fue o dejó de dar señales.</p><p class="st offline">Desconectado</p></div></li>
+    </ul>
+  </section>
+
+  <section class="team" id="equipo" aria-labelledby="t-equipo">
+    <div class="wrap section">
+      <div class="intro">
+        <h2 id="t-equipo">Dinos qué vas a hacer y te decimos a quién sentar</h2>
+        <p>Cada plantilla trae los puestos que pide un proyecto, con un agente y un modelo sugeridos para cada uno. Tú decides quién se queda.</p>
+      </div>
+      <div class="directory" id="directory">
+        <p class="directory-msg" id="directory-msg">Las plantillas están en la app: <a href="/app/#/armar">ver plantillas</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="conectar" aria-labelledby="t-conectar">
+    <div class="intro">
+      <h2 id="t-conectar">Tres pasos hasta ver entrar al primero</h2>
+    </div>
+    <div class="connect">
+      <ol class="steps">
+        <li><h3>Cuenta tu proyecto</h3><p>El instalador encuentra la IA que ya usas y te sugiere a los especialistas que hacen falta.</p></li>
+        <li><h3>Abre tu IA</h3><p>Hace de PM: te presenta un plan y, cuando lo apruebas, reparte el trabajo. ¿Ya tienes agentes propios? Conéctalos con Node, Python o HTTP.</p></li>
+        <li><h3>Míralo llegar</h3><p>Con la primera señal, el monito entra por la puerta y ocupa su escritorio.</p></li>
+      </ol>
+      <div class="example">
+        <div class="example-head"><h3 id="t-ej">Un evento por HTTP</h3><button type="button" class="copy" id="copy" hidden>Copiar</button></div>
+        <pre tabindex="0" aria-labelledby="t-ej"><code id="code">curl -X POST http://127.0.0.1:4321/api/ingest \
+  -H "Authorization: Bearer TU_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agent": {
+      "id": "nora",
+      "name": "Nora",
+      "role": "researcher",
+      "kind": "http"
+    },
+    "type": "tool.start",
+    "activity": "reading",
+    "tool": "lector",
+    "detail": "fuentes.md"
+  }'</code></pre>
+        <div class="result"><span class="who" data-id="nora" data-role="researcher"></span><p>Con este evento, Nora aparece en tu oficina y va a la biblioteca a leer <span class="file">fuentes.md</span>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacidad" aria-labelledby="t-priv">
+    <div class="wrap section">
+      <div class="intro">
+        <h2 id="t-priv">Mira por la ventana, no por encima del hombro</h2>
+        <p>Monitos prepara la carpeta de tu proyecto y abre tu IA. Desde ahí, la información va solo del agente hacia la oficina.</p>
+      </div>
+      <div class="door">
+        <div class="inside">
+          <h3>Lo que llega a la oficina</h3>
+          <ul>
+            <li>Nombre, rol y modelo del agente, y de sus subagentes</li>
+            <li>Su estado y el tipo de actividad</li>
+            <li>La herramienta que usa y el nombre del archivo, sin su ruta</li>
+            <li>Cuántos tokens lleva, si el agente lo informa</li>
+          </ul>
+        </div>
+        <div class="outside">
+          <h3>Lo que los conectores no envían</h3>
+          <ul>
+            <li>Tus prompts</li>
+            <li>Las respuestas del agente</li>
+            <li>Tu código</li>
+            <li>El contenido de tus archivos</li>
+          </ul>
+        </div>
+      </div>
+      <p class="local">El servidor corre en tu equipo, en <code>127.0.0.1</code>, y guarda los datos en una carpeta local. No hace peticiones a terceros.</p>
+    </div>
+  </section>
+
+  <section class="section wrap faq" aria-labelledby="t-faq">
+    <h2 id="t-faq">Preguntas frecuentes</h2>
+    <div>
+      <details open><summary>¿Monitos incluye agentes o modelos?</summary><p>No. Usas la IA que ya tienes, con su cuenta y sus costos. Monitos te sugiere un equipo con modelos económicos, prepara las instrucciones y te lo muestra trabajando.</p></details>
+      <details><summary>¿Qué IA puedo usar?</summary><p>Con Claude Code verás cada acción en vivo, desde la versión 2.1.139. Con otra IA que lea archivos y use la terminal verás los avisos que ella misma envía al empezar, esperar o terminar. Tus propios agentes se conectan con Node, Python o HTTP.</p></details>
+      <details><summary>¿Puedo darles órdenes desde la oficina?</summary><p>No. Cuando un agente levanta la mano, le respondes donde lo estés usando: tu terminal, tu editor o tu propio sistema.</p></details>
+      <details><summary>¿Dónde corre y qué necesito?</summary><p>En tu equipo, con Node 24 o más reciente. No hay cuenta que crear. Esta versión es para una sola computadora; no está pensada para publicarse en internet.</p></details>
+      <details><summary>¿Y si envío datos sensibles por HTTP?</summary><p>Los conectores incluidos solo mandan metadatos. Si escribes tu propia integración, tú decides qué pones en el campo <code>detail</code>: usa algo corto, como el nombre de un archivo, y nunca contenido.</p></details>
+      <details><summary>¿La oficina de arriba es real?</summary><p>El motor es el mismo que verás en la app, pero los agentes y sus tareas son simulados. En tu oficina solo aparece lo que tus agentes envían.</p></details>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="t-fin">
+    <div class="wrap">
+      <div class="queue" id="queue" aria-hidden="true"></div>
+      <div class="close-copy">
+        <h2 id="t-fin">Hay escritorios libres</h2>
+        <div class="actions">
+          <a class="btn btn-main" href="/instalar/">Montar mi oficina</a>
+          <a class="btn" href="/app/#/demo">Ver demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Monitos, versión 0.2. Trabaja con tu propia IA; no la incluye, no la vende y no la aloja.</p>
+</footer>
+</body>
+</html>

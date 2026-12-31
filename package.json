@@ -1,0 +1,21 @@
+{
+  "name": "monitos",
+  "version": "0.2.0",
+  "description": "Oficina virtual en pixel art para ver trabajar a los agentes de IA que ya tienes.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "postinstall": "node instalador/revisar.mjs",
+    "dev": "node bin/monitos.mjs",
+    "start": "node bin/monitos.mjs",
+    "server": "node server/index.js",
+    "server:watch": "node --watch server/index.js",
+    "test": "node --test"
+  },
+  "bin": {
+    "monitos": "bin/monitos.mjs"
+  }
+}

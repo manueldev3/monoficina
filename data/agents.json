@@ -1,0 +1,400 @@
+{
+  "verifiedAt": "2026-12-28",
+  "agents": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "vendor": "Anthropic",
+      "kind": "claude-code",
+      "category": "coding",
+      "description": "Agente de programación para terminal y editor: lee el proyecto, edita archivos y ejecuta comandos.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "designer",
+        "planner",
+        "reviewer",
+        "qa",
+        "devops",
+        "security",
+        "data",
+        "writer",
+        "generalist",
+        "researcher",
+        "marketing",
+        "support"
+      ],
+      "connector": "claude-code",
+      "connectionStatus": "native",
+      "modelProviders": [
+        "Anthropic"
+      ],
+      "url": "https://code.claude.com/docs/en/overview"
+    },
+    {
+      "id": "codex-cli",
+      "name": "Codex CLI",
+      "vendor": "OpenAI",
+      "kind": "codex-cli",
+      "category": "coding",
+      "description": "Agente de programación de código abierto que trabaja en tu terminal.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "designer",
+        "planner",
+        "reviewer",
+        "qa",
+        "devops",
+        "security",
+        "data",
+        "writer",
+        "generalist"
+      ],
+      "connector": "http",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "OpenAI"
+      ],
+      "url": "https://github.com/openai/codex"
+    },
+    {
+      "id": "antigravity-cli",
+      "name": "Antigravity CLI",
+      "vendor": "Google",
+      "kind": "antigravity-cli",
+      "category": "coding",
+      "description": "Cliente de terminal de Google para agentes de programación; sucede a Gemini CLI para cuentas individuales.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "designer",
+        "planner",
+        "reviewer",
+        "qa",
+        "devops",
+        "security",
+        "data",
+        "writer",
+        "generalist",
+        "researcher"
+      ],
+      "connector": "http",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "Google"
+      ],
+      "url": "https://antigravity.google/docs/cli-overview"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "vendor": "Anomaly",
+      "kind": "opencode",
+      "category": "coding",
+      "description": "Agente de programación de código abierto; admite varios proveedores, modelos locales y servicios compatibles con OpenAI.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "designer",
+        "planner",
+        "reviewer",
+        "qa",
+        "devops",
+        "security",
+        "data",
+        "writer",
+        "generalist",
+        "researcher"
+      ],
+      "connector": "http",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "*"
+      ],
+      "url": "https://opencode.ai/docs/providers/"
+    },
+    {
+      "id": "grok-build",
+      "name": "Grok Build (antes Cursor)",
+      "vendor": "SpaceXSI",
+      "kind": "grok-build",
+      "category": "coding",
+      "description": "Editor y agentes de programación; es el nuevo nombre de Cursor desde finales de noviembre de 2026.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "designer",
+        "planner",
+        "reviewer",
+        "qa",
+        "devops",
+        "security",
+        "data",
+        "writer",
+        "generalist"
+      ],
+      "connector": "http",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "SpaceXSI",
+        "Anthropic",
+        "Google"
+      ],
+      "url": "https://docs.grok.com/build"
+    },
+    {
+      "id": "qwen-code",
+      "name": "Qwen Code",
+      "vendor": "Alibaba (Qwen)",
+      "kind": "qwen-code",
+      "category": "coding",
+      "description": "Agente de programación de código abierto para terminal y editor; admite otros proveedores y modelos locales.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "designer",
+        "planner",
+        "reviewer",
+        "qa",
+        "devops",
+        "security",
+        "data",
+        "writer",
+        "generalist"
+      ],
+      "connector": "http",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "*"
+      ],
+      "url": "https://github.com/QwenLM/qwen-code"
+    },
+    {
+      "id": "openhands",
+      "name": "OpenHands",
+      "vendor": "OpenHands",
+      "kind": "openhands",
+      "category": "coding",
+      "description": "Centro autoalojable para lanzar agentes de programación y automatizar tareas de desarrollo.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "reviewer",
+        "qa",
+        "devops",
+        "generalist"
+      ],
+      "connector": "http",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "*"
+      ],
+      "url": "https://github.com/OpenHands/OpenHands"
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "vendor": "Aider AI",
+      "kind": "aider",
+      "category": "coding",
+      "description": "Programación en pareja desde la terminal sobre un repositorio git. Sin versiones nuevas en GitHub desde agosto de 2025.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "reviewer"
+      ],
+      "connector": "python",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "*"
+      ],
+      "url": "https://aider.chat/docs/llms.html"
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "vendor": "Google",
+      "kind": "gemini-cli",
+      "category": "coding",
+      "description": "Agente de terminal de código abierto. Desde junio de 2026 requiere clave de API de pago o licencia empresarial; las cuentas individuales pasaron a Antigravity CLI.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "designer",
+        "planner",
+        "reviewer",
+        "qa",
+        "devops",
+        "security",
+        "data",
+        "writer",
+        "generalist",
+        "researcher"
+      ],
+      "connector": "http",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "Google"
+      ],
+      "url": "https://github.com/google-gemini/gemini-cli"
+    },
+    {
+      "id": "claude-agent-sdk",
+      "name": "Claude Agent SDK",
+      "vendor": "Anthropic",
+      "kind": "python",
+      "category": "framework",
+      "description": "Biblioteca de Python y TypeScript para crear agentes propios con las herramientas y el ciclo de Claude Code.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "designer",
+        "planner",
+        "reviewer",
+        "qa",
+        "devops",
+        "security",
+        "data",
+        "writer",
+        "generalist",
+        "researcher",
+        "marketing",
+        "support"
+      ],
+      "connector": "python",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "Anthropic"
+      ],
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview"
+    },
+    {
+      "id": "openai-agents-sdk",
+      "name": "OpenAI Agents SDK",
+      "vendor": "OpenAI",
+      "kind": "python",
+      "category": "framework",
+      "description": "Biblioteca de Python y JavaScript para flujos con varios agentes. Los modelos de otros proveedores requieren un adaptador.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "designer",
+        "planner",
+        "reviewer",
+        "qa",
+        "devops",
+        "security",
+        "data",
+        "writer",
+        "generalist",
+        "researcher",
+        "marketing",
+        "support"
+      ],
+      "connector": "python",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "OpenAI"
+      ],
+      "url": "https://openai.github.io/openai-agents-python/"
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "vendor": "LangChain",
+      "kind": "python",
+      "category": "framework",
+      "description": "Biblioteca para definir agentes como grafos con estado, pausas y pasos repetibles.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "designer",
+        "planner",
+        "reviewer",
+        "qa",
+        "devops",
+        "security",
+        "data",
+        "writer",
+        "generalist",
+        "researcher",
+        "marketing",
+        "support"
+      ],
+      "connector": "python",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "*"
+      ],
+      "url": "https://docs.langchain.com/oss/python/langgraph/overview"
+    },
+    {
+      "id": "crewai",
+      "name": "CrewAI",
+      "vendor": "CrewAI",
+      "kind": "python",
+      "category": "framework",
+      "description": "Framework de Python para coordinar equipos de agentes con roles y tareas.",
+      "roles": [
+        "developer",
+        "frontend",
+        "backend",
+        "designer",
+        "planner",
+        "reviewer",
+        "qa",
+        "devops",
+        "security",
+        "data",
+        "writer",
+        "generalist",
+        "researcher",
+        "marketing",
+        "support"
+      ],
+      "connector": "python",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "*"
+      ],
+      "url": "https://docs.crewai.com"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "vendor": "n8n",
+      "kind": "http",
+      "category": "automation",
+      "description": "Plataforma visual de automatización con nodos de agente de IA; puede ser autoalojada.",
+      "roles": [
+        "support",
+        "marketing",
+        "data",
+        "devops",
+        "generalist",
+        "writer",
+        "researcher",
+        "planner"
+      ],
+      "connector": "http",
+      "connectionStatus": "manual",
+      "modelProviders": [
+        "*"
+      ],
+      "url": "https://n8n.io"
+    }
+  ]
+}

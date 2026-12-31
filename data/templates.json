@@ -1,0 +1,625 @@
+{
+  "templates": [
+    {
+      "id": "web-saas",
+      "name": "App web o SaaS",
+      "tagline": "De la idea a una primera versión en producción",
+      "projectTypes": [
+        "web"
+      ],
+      "description": "Para paneles, sitios y productos con cuentas de usuario. Si es una página sencilla o un prototipo, basta con quien desarrolla; suma revisión cuando haya usuarios o datos reales.",
+      "seats": [
+        {
+          "id": "dev",
+          "role": "developer",
+          "label": "Desarrollo full stack",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Construye la función completa, de la base de datos a la pantalla, sin repartir el contexto.",
+          "essential": true
+        },
+        {
+          "id": "review",
+          "role": "reviewer",
+          "label": "Revisión de código",
+          "agentKindId": "codex-cli",
+          "modelId": "gpt-6.2-sol",
+          "why": "Un segundo modelo, de otro proveedor, mira los cambios sin haberlos escrito.",
+          "essential": true
+        },
+        {
+          "id": "ui",
+          "role": "designer",
+          "label": "Diseño de interfaz",
+          "agentKindId": "antigravity-cli",
+          "modelId": "gemini-helium",
+          "why": "Define pantallas, estados vacíos y versión móvil antes de programarlas.",
+          "essential": false
+        },
+        {
+          "id": "qa",
+          "role": "qa",
+          "label": "Pruebas",
+          "agentKindId": "claude-code",
+          "modelId": "claude-sonnet-5-6",
+          "why": "Automatiza los recorridos críticos: registro, pago y acceso.",
+          "essential": false
+        },
+        {
+          "id": "ops",
+          "role": "devops",
+          "label": "Despliegue",
+          "agentKindId": "claude-code",
+          "modelId": "claude-sonnet-5-6",
+          "why": "Prepara entornos, migraciones y copias de seguridad cuando te acercas a producción.",
+          "essential": false
+        }
+      ],
+      "workflow": [
+        "Escribe en una página qué problema resuelve la app y qué queda fuera.",
+        "Diseño propone las pantallas del recorrido principal.",
+        "Desarrollo construye una función por rama, con datos de ejemplo.",
+        "Revisión comenta cada rama y Pruebas cubre el recorrido crítico.",
+        "Apruebas los cambios y Despliegue publica con un plan para revertir."
+      ]
+    },
+    {
+      "id": "videojuego",
+      "name": "Videojuego",
+      "tagline": "Un prototipo jugable antes que un mundo enorme",
+      "projectTypes": [
+        "game"
+      ],
+      "description": "Para juegos 2D o 3D pequeños. Si todavía buscas la mecánica divertida, basta con programación; el resto aporta cuando ya hay algo que jugar.",
+      "seats": [
+        {
+          "id": "gameplay",
+          "role": "developer",
+          "label": "Programación de juego",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Implementa controles, físicas y reglas, y mantiene el prototipo jugable.",
+          "essential": true
+        },
+        {
+          "id": "design",
+          "role": "planner",
+          "label": "Diseño de niveles y reglas",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Convierte la idea en objetivos, dificultad y economía que se puedan probar.",
+          "essential": true
+        },
+        {
+          "id": "art",
+          "role": "designer",
+          "label": "Dirección de arte e interfaz",
+          "agentKindId": "antigravity-cli",
+          "modelId": "gemini-helium",
+          "why": "Fija paleta, tamaños y guías para que los recursos visuales sean coherentes.",
+          "essential": false
+        },
+        {
+          "id": "story",
+          "role": "writer",
+          "label": "Historia y diálogos",
+          "agentKindId": "claude-code",
+          "modelId": "claude-sonnet-5-6",
+          "why": "Escribe misiones y textos dentro de los límites del diseño.",
+          "essential": false
+        },
+        {
+          "id": "qa",
+          "role": "qa",
+          "label": "Pruebas de juego",
+          "agentKindId": "codex-cli",
+          "modelId": "gpt-6.2-sol",
+          "why": "Busca bloqueos, errores de colisión y caídas de rendimiento.",
+          "essential": false
+        }
+      ],
+      "workflow": [
+        "Describe la mecánica principal en dos frases.",
+        "Diseño la convierte en un nivel de prueba con metas medibles.",
+        "Programación entrega un prototipo con figuras simples.",
+        "Juegas tú, anotas qué aburre y se ajustan las reglas.",
+        "Arte e Historia visten el nivel; Pruebas revisa cada versión."
+      ]
+    },
+    {
+      "id": "tienda",
+      "name": "Tienda en línea",
+      "tagline": "Catálogo, pago y pedidos sin sobresaltos",
+      "projectTypes": [
+        "ecommerce"
+      ],
+      "description": "Para vender productos físicos o digitales. Con una plataforma ya hecha y pocos productos basta con quien monta la tienda; añade puestos según crezcan el catálogo y los pedidos.",
+      "seats": [
+        {
+          "id": "dev",
+          "role": "developer",
+          "label": "Desarrollo de la tienda",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Integra catálogo, carrito, pasarela de pago e inventario.",
+          "essential": true
+        },
+        {
+          "id": "copy",
+          "role": "writer",
+          "label": "Fichas de producto",
+          "agentKindId": "claude-agent-sdk",
+          "modelId": "claude-sonnet-5-6",
+          "why": "Redacta descripciones claras y consistentes a partir de datos reales del producto.",
+          "essential": true
+        },
+        {
+          "id": "security",
+          "role": "security",
+          "label": "Seguridad de pagos",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Revisa permisos, datos personales y el flujo de cobro antes de abrir.",
+          "essential": false
+        },
+        {
+          "id": "growth",
+          "role": "marketing",
+          "label": "Promoción y SEO",
+          "agentKindId": "crewai",
+          "modelId": "gpt-6.2-sol",
+          "why": "Prepara campañas y mejora cómo se encuentran los productos.",
+          "essential": false
+        },
+        {
+          "id": "support",
+          "role": "support",
+          "label": "Atención de pedidos",
+          "agentKindId": "n8n",
+          "modelId": "claude-haiku-5-5",
+          "why": "Clasifica consultas de envíos y devoluciones y pasa los casos delicados a una persona.",
+          "essential": false
+        }
+      ],
+      "workflow": [
+        "Reúne productos, precios, fotos y política de devoluciones.",
+        "Desarrollo monta catálogo y pago en modo de prueba.",
+        "Fichas redacta por lotes y tú validas los datos.",
+        "Seguridad revisa el cobro y haces un pedido real de principio a fin.",
+        "Abres la tienda; Promoción y Atención trabajan con las dudas reales."
+      ]
+    },
+    {
+      "id": "contenido",
+      "name": "Contenido y redes",
+      "tagline": "Un calendario constante con tu propia voz",
+      "projectTypes": [
+        "content"
+      ],
+      "description": "Para blogs, boletines, video y redes. Si publicas una vez por semana, basta con redacción y tu propia edición.",
+      "seats": [
+        {
+          "id": "writer",
+          "role": "writer",
+          "label": "Redacción",
+          "agentKindId": "claude-agent-sdk",
+          "modelId": "claude-opus-5-6",
+          "why": "Convierte ideas y fuentes en borradores con la voz de la marca.",
+          "essential": true
+        },
+        {
+          "id": "editor",
+          "role": "reviewer",
+          "label": "Edición y verificación",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Comprueba datos, tono y repeticiones antes de publicar.",
+          "essential": true
+        },
+        {
+          "id": "research",
+          "role": "researcher",
+          "label": "Investigación de temas",
+          "agentKindId": "langgraph",
+          "modelId": "gemini-helium",
+          "why": "Reúne preguntas del público y fuentes citables.",
+          "essential": false
+        },
+        {
+          "id": "social",
+          "role": "marketing",
+          "label": "Adaptación a redes",
+          "agentKindId": "crewai",
+          "modelId": "gpt-6-luna",
+          "why": "Transforma una pieza en formatos cortos para cada canal.",
+          "essential": false
+        }
+      ],
+      "workflow": [
+        "Define público, tono y tres temas permitidos.",
+        "Investigación entrega una ficha con fuentes por tema.",
+        "Redacción escribe el borrador y Edición marca lo que falte probar.",
+        "Apruebas la versión final.",
+        "Redes la adapta por canal y anotas qué funcionó para el mes siguiente."
+      ]
+    },
+    {
+      "id": "investigacion",
+      "name": "Investigación",
+      "tagline": "Respuestas con fuentes que puedes comprobar",
+      "projectTypes": [
+        "research"
+      ],
+      "description": "Para estudios de mercado, revisiones bibliográficas y comparativas. Una pregunta acotada la resuelve un solo agente; usa el equipo cuando haya muchas fuentes o conclusiones delicadas.",
+      "seats": [
+        {
+          "id": "research",
+          "role": "researcher",
+          "label": "Búsqueda de fuentes",
+          "agentKindId": "langgraph",
+          "modelId": "gemini-4-carbon",
+          "why": "Localiza y resume fuentes primarias, con enlace y fecha.",
+          "essential": true
+        },
+        {
+          "id": "factcheck",
+          "role": "reviewer",
+          "label": "Contraste de hallazgos",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Vuelve a las fuentes para detectar errores y conclusiones exageradas.",
+          "essential": true
+        },
+        {
+          "id": "data",
+          "role": "data",
+          "label": "Análisis de evidencia",
+          "agentKindId": "langgraph",
+          "modelId": "gemini-helium",
+          "why": "Ordena cifras y diferencias entre fuentes en tablas comparables.",
+          "essential": false
+        },
+        {
+          "id": "writer",
+          "role": "writer",
+          "label": "Redacción del informe",
+          "agentKindId": "claude-agent-sdk",
+          "modelId": "claude-opus-5-6",
+          "why": "Escribe un informe breve que separa hechos, interpretación y dudas.",
+          "essential": false
+        }
+      ],
+      "workflow": [
+        "Formula la pregunta y qué decisión depende de ella.",
+        "Búsqueda reúne fuentes y descarta las que no se pueden comprobar.",
+        "Análisis organiza las evidencias a favor y en contra.",
+        "Contraste revisa cada afirmación importante en su fuente.",
+        "Redacción entrega el informe con límites y preguntas abiertas."
+      ]
+    },
+    {
+      "id": "datos",
+      "name": "Análisis de datos",
+      "tagline": "De tablas sueltas a decisiones explicadas",
+      "projectTypes": [
+        "data"
+      ],
+      "description": "Para informes, tableros y modelos predictivos. Un archivo y una pregunta solo necesitan a quien analiza; añade ingeniería si los datos se actualizan solos.",
+      "seats": [
+        {
+          "id": "analyst",
+          "role": "data",
+          "label": "Análisis",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Limpia los datos, prueba hipótesis y deja los cálculos reproducibles.",
+          "essential": true
+        },
+        {
+          "id": "review",
+          "role": "reviewer",
+          "label": "Revisión de métodos",
+          "agentKindId": "codex-cli",
+          "modelId": "gpt-6.2-sol",
+          "why": "Busca sesgos, duplicados y cálculos que no sostienen la conclusión.",
+          "essential": true
+        },
+        {
+          "id": "pipeline",
+          "role": "backend",
+          "label": "Ingeniería de datos",
+          "agentKindId": "claude-code",
+          "modelId": "claude-sonnet-5-6",
+          "why": "Automatiza la carga y valida que los datos lleguen completos.",
+          "essential": false
+        },
+        {
+          "id": "viz",
+          "role": "designer",
+          "label": "Visualización",
+          "agentKindId": "antigravity-cli",
+          "modelId": "gemini-helium",
+          "why": "Elige gráficos legibles y arma el tablero.",
+          "essential": false
+        }
+      ],
+      "workflow": [
+        "Escribe la pregunta de negocio y define cada métrica.",
+        "Ingeniería reúne los datos y registra su origen.",
+        "Análisis los limpia y responde con código reproducible.",
+        "Revisión repite los cálculos clave de forma independiente.",
+        "Visualización publica el tablero con fecha y advertencias."
+      ]
+    },
+    {
+      "id": "app-movil",
+      "name": "App móvil",
+      "tagline": "Lista para probar en teléfonos reales",
+      "projectTypes": [
+        "mobile"
+      ],
+      "description": "Para iOS, Android o multiplataforma. Un prototipo necesita solo a quien desarrolla; el servidor propio y el equipo de pruebas pueden esperar.",
+      "seats": [
+        {
+          "id": "mobile",
+          "role": "developer",
+          "label": "Desarrollo móvil",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Construye la app y resuelve permisos, navegación y uso sin conexión.",
+          "essential": true
+        },
+        {
+          "id": "qa",
+          "role": "qa",
+          "label": "Pruebas en dispositivos",
+          "agentKindId": "codex-cli",
+          "modelId": "gpt-6.2-sol",
+          "why": "Cubre tamaños de pantalla, versiones del sistema y cortes de red.",
+          "essential": true
+        },
+        {
+          "id": "ux",
+          "role": "designer",
+          "label": "Diseño móvil",
+          "agentKindId": "antigravity-cli",
+          "modelId": "gemini-helium",
+          "why": "Adapta los flujos al pulgar, a la accesibilidad y a las guías de cada plataforma.",
+          "essential": false
+        },
+        {
+          "id": "api",
+          "role": "backend",
+          "label": "API y notificaciones",
+          "agentKindId": "claude-code",
+          "modelId": "claude-sonnet-5-6",
+          "why": "Crea el servidor si la app necesita cuentas, sincronización o avisos.",
+          "essential": false
+        },
+        {
+          "id": "store",
+          "role": "marketing",
+          "label": "Ficha de la tienda",
+          "agentKindId": "crewai",
+          "modelId": "gpt-6-luna",
+          "why": "Prepara textos y novedades para la publicación.",
+          "essential": false
+        }
+      ],
+      "workflow": [
+        "Elige plataforma y el recorrido que debe funcionar primero.",
+        "Diseño entrega pantallas y estados de error.",
+        "Desarrollo publica una versión interna cada semana.",
+        "Pruebas la recorre y tú la usas en tu propio teléfono.",
+        "Ficha prepara los textos; tú envías la app a revisión."
+      ]
+    },
+    {
+      "id": "soporte",
+      "name": "Soporte al cliente",
+      "tagline": "Respuestas rápidas y una persona cuando hace falta",
+      "projectTypes": [
+        "support"
+      ],
+      "description": "Para bandejas de ayuda, chat y preguntas frecuentes. Con pocos mensajes al día basta con un agente que prepare borradores y una persona que los envíe.",
+      "seats": [
+        {
+          "id": "triage",
+          "role": "support",
+          "label": "Primera respuesta",
+          "agentKindId": "n8n",
+          "modelId": "claude-haiku-5-5",
+          "why": "Clasifica cada mensaje, responde lo habitual y avisa cuando falta una persona.",
+          "essential": true
+        },
+        {
+          "id": "quality",
+          "role": "reviewer",
+          "label": "Control de calidad",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Revisa una muestra de respuestas y detecta errores o promesas indebidas.",
+          "essential": true
+        },
+        {
+          "id": "kb",
+          "role": "writer",
+          "label": "Base de conocimiento",
+          "agentKindId": "claude-agent-sdk",
+          "modelId": "claude-sonnet-5-6",
+          "why": "Convierte las dudas repetidas en artículos claros.",
+          "essential": false
+        },
+        {
+          "id": "tech",
+          "role": "developer",
+          "label": "Casos técnicos",
+          "agentKindId": "claude-code",
+          "modelId": "claude-sonnet-5-6",
+          "why": "Reproduce fallos y prepara un informe útil para el equipo.",
+          "essential": false
+        }
+      ],
+      "workflow": [
+        "Reúne respuestas aprobadas y temas que siempre debe ver una persona.",
+        "Primera respuesta trabaja una semana solo con borradores.",
+        "Calidad revisa la muestra y corrige las reglas.",
+        "Activas respuestas automáticas solo en temas de bajo riesgo.",
+        "Base de conocimiento publica lo que más se repite."
+      ]
+    },
+    {
+      "id": "automatizacion",
+      "name": "Automatización de procesos",
+      "tagline": "Menos copiar y pegar, con control de errores",
+      "projectTypes": [
+        "automation"
+      ],
+      "description": "Para tareas repetitivas entre correo, hojas y sistemas internos. Un flujo sencillo no necesita equipo: basta con un agente, y a veces con reglas fijas sin IA.",
+      "seats": [
+        {
+          "id": "flow",
+          "role": "generalist",
+          "label": "Operación del flujo",
+          "agentKindId": "n8n",
+          "modelId": "gpt-6.2-sol",
+          "why": "Conecta las aplicaciones y ejecuta los pasos que requieren interpretar texto.",
+          "essential": true
+        },
+        {
+          "id": "process",
+          "role": "planner",
+          "label": "Mapa del proceso",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Documenta pasos, excepciones y qué decisiones conserva una persona.",
+          "essential": true
+        },
+        {
+          "id": "integrations",
+          "role": "backend",
+          "label": "Integraciones",
+          "agentKindId": "claude-code",
+          "modelId": "claude-sonnet-5-6",
+          "why": "Programa los conectores que no existen y trata los reintentos.",
+          "essential": false
+        },
+        {
+          "id": "monitor",
+          "role": "qa",
+          "label": "Control de errores",
+          "agentKindId": "langgraph",
+          "modelId": "claude-haiku-5-5",
+          "why": "Compara entradas y salidas y avisa de casos fuera de lo normal.",
+          "essential": false
+        }
+      ],
+      "workflow": [
+        "Mide cuánto tarda hoy el proceso y dónde falla.",
+        "Mapa define pasos, excepciones y puntos de aprobación.",
+        "Operación arma el flujo con datos de prueba.",
+        "Lo ejecutas en paralelo al proceso manual durante una semana.",
+        "Control vigila los errores antes de ampliar el volumen."
+      ]
+    },
+    {
+      "id": "mantenimiento",
+      "name": "Mantenimiento de código",
+      "tagline": "Mejoras pequeñas, seguras y revisables",
+      "projectTypes": [
+        "maintenance"
+      ],
+      "description": "Para corregir errores, actualizar dependencias, migrar o reducir deuda técnica. Un error aislado lo resuelve un solo agente; el equipo compensa en repositorios grandes.",
+      "seats": [
+        {
+          "id": "dev",
+          "role": "developer",
+          "label": "Correcciones y refactor",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Entiende el código existente y hace cambios acotados.",
+          "essential": true
+        },
+        {
+          "id": "review",
+          "role": "reviewer",
+          "label": "Revisión independiente",
+          "agentKindId": "codex-cli",
+          "modelId": "gpt-6.2-sol",
+          "why": "Comprueba que el comportamiento no cambie sin querer.",
+          "essential": true
+        },
+        {
+          "id": "tests",
+          "role": "qa",
+          "label": "Pruebas de regresión",
+          "agentKindId": "claude-code",
+          "modelId": "claude-sonnet-5-6",
+          "why": "Fija con pruebas el comportamiento actual antes de tocarlo.",
+          "essential": false
+        },
+        {
+          "id": "security",
+          "role": "security",
+          "label": "Dependencias y seguridad",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Prioriza vulnerabilidades y actualizaciones con riesgo real.",
+          "essential": false
+        }
+      ],
+      "workflow": [
+        "Elige un problema concreto y cómo sabrás que quedó resuelto.",
+        "Pruebas captura el comportamiento actual.",
+        "Desarrollo entrega cambios pequeños, uno por rama.",
+        "Revisión compara el antes y el después.",
+        "Apruebas, publicas y vigilas antes de seguir con el siguiente."
+      ]
+    },
+    {
+      "id": "equipo-base",
+      "name": "Equipo base",
+      "tagline": "Un punto de partida cuando aún defines el proyecto",
+      "projectTypes": [
+        "general"
+      ],
+      "description": "Para ideas que no encajan en otra plantilla o todavía están abiertas. Empieza con un solo agente y suma otro cuando notes una tarea que se repite.",
+      "seats": [
+        {
+          "id": "general",
+          "role": "generalist",
+          "label": "Trabajo general",
+          "agentKindId": "claude-code",
+          "modelId": "claude-opus-5-6",
+          "why": "Avanza en tareas variadas sin dividir el contexto.",
+          "essential": true
+        },
+        {
+          "id": "research",
+          "role": "researcher",
+          "label": "Investigación",
+          "agentKindId": "langgraph",
+          "modelId": "gemini-helium",
+          "why": "Aclara opciones y antecedentes mientras el proyecto toma forma.",
+          "essential": false
+        },
+        {
+          "id": "review",
+          "role": "reviewer",
+          "label": "Segunda opinión",
+          "agentKindId": "codex-cli",
+          "modelId": "gpt-6.2-sol",
+          "why": "Cuestiona el resultado antes de que lo des por bueno.",
+          "essential": false
+        }
+      ],
+      "workflow": [
+        "Escribe qué quieres conseguir y para quién.",
+        "Trabajo general entrega una primera versión pequeña.",
+        "Investigación resuelve las dudas que bloquean.",
+        "Segunda opinión señala riesgos y omisiones.",
+        "Con lo aprendido, elige una plantilla más específica."
+      ]
+    }
+  ]
+}
