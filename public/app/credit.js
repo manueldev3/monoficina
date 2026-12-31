@@ -4,7 +4,7 @@ import { AUTHOR, LICENSE_URL } from '/shared/author.js';
 /** Línea de autoría, donación, código y licencia. */
 export const creditLine = () => h('p', { class: 'credit' },
   h('span', null, 'Creado por ', extLink(AUTHOR.url, AUTHOR.name)),
-  AUTHOR.donateUrl && extLink(AUTHOR.donateUrl, 'Donar'),
+  AUTHOR.donate.map((d) => extLink(d.url, d.label)),
   AUTHOR.sourceUrl && extLink(AUTHOR.sourceUrl, 'Código'),
   extLink(LICENSE_URL, 'Licencia AGPL-3.0'));
 

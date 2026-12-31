@@ -309,7 +309,7 @@ startTemplates(engine).catch((error) => console.warn('No se pudieron cargar las 
 // Enlaces opcionales del autor: solo aparecen cuando tienen dirección.
 import('/shared/author.js').then(({ AUTHOR }) => {
   const credit = document.getElementById('credit');
-  for (const [url, label] of [[AUTHOR.donateUrl, 'Donar'], [AUTHOR.sourceUrl, 'Ver el código']]) {
+  for (const [url, label] of [...AUTHOR.donate.map((d) => [d.url, d.label]), [AUTHOR.sourceUrl, 'Ver el código']]) {
     if (!url) continue;
     const a = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: label });
     credit.append(' ', a);

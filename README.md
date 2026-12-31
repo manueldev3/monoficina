@@ -74,7 +74,7 @@ Los modelos y precios de `data/` llevan fecha de verificación (`verifiedAt`): r
 
 Creado por [ManuelDeveloper](https://manueldeveloper.com).
 
-Si Monitos te sirve, puedes [invitarme un café](https://buymeacoffee.com/manueldev3r).
+Si Monitos te sirve, puedes apoyarlo con una donación en [Ko-fi](https://ko-fi.com/manueldeveloper) o en [GitHub Sponsors](https://github.com/sponsors/manueldev3).
 
 **¿Quieres tu equipo de IA completo?** [Trabaja conmigo](https://manueldeveloper.com) y lo armamos a la medida de tu negocio.
 
