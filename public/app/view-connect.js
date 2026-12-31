@@ -1,6 +1,7 @@
 import { h, fill, setText, portrait, ROLE_LABEL, roleLabel, STATE_LABEL, copyText, toast, announce, plural } from './ui.js';
 import { api, loadCatalog } from './api.js';
 import { occupancy } from './seats.js';
+import { sessionsPanel } from './sessions-panel.js';
 import { buildSnippet, cleanName, slug, uniqueId } from './snippets.js';
 
 const CONNECTORS = [['claude-code', 'Claude Code'], ['node', 'Node'], ['python', 'Python'], ['http', 'HTTP']];
@@ -98,7 +99,7 @@ export function connectView({ data, source, health, seatId, gone }) {
       h('p', null, 'Ejecuta este comando en la carpeta del proyecto donde usas Claude Code, o escribe arriba su ruta. Agrega los avisos a la configuración de ese proyecto y conserva lo que ya tengas.'),
       snippetBox,
       h('p', { class: 'honest' }, h('strong', null, 'No subas ese archivo a git. '), h('code', null, '.claude/settings.local.json'), ' y su respaldo contendrán el token de tu oficina.'),
-      h('p', { class: 'muted' }, 'Después abre una sesión nueva de Claude Code en ese proyecto. Cada sesión entra como un monito; sus subagentes también. Requiere Claude Code 2.1.139 o posterior.')],
+      h('p', { class: 'muted' }, 'Las sesiones que ya tengas abiertas en ese proyecto entran con su siguiente acción. Cada sesión entra como un monito; sus subagentes también. Requiere Claude Code 2.1.139 o posterior.')],
     node: () => [h('p', null, 'Agrega esto al programa de tu agente y llama a cada función cuando ocurra de verdad.'), snippetBox],
     python: () => [h('p', null, 'Agrega esto al programa de tu agente y llama a cada función cuando ocurra de verdad.'), snippetBox],
     http: () => [
@@ -206,6 +207,7 @@ export function connectView({ data, source, health, seatId, gone }) {
   const el = h('div', { class: 'connect' },
     h('header', { class: 'page-head' }, h('h1', null, `Conectar agentes a ${office.name}`),
       h('p', null, 'Tus agentes avisan qué están haciendo y Monoficina lo muestra. Desde la oficina nadie les da órdenes.')),
+    sessionsPanel(office.id),
     h('div', { class: 'connect-cols' }, h('aside', { class: 'guide' }, progress, nav, h('a', { href: officeHref }, 'Volver a la oficina')),
       h('div', { class: 'guide' }, guide,
         h('section', { class: 'privacy', 'aria-labelledby': 'privacy-title' }, h('h3', { id: 'privacy-title' }, 'Qué sabe Monoficina de tu agente'),

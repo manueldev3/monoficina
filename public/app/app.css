@@ -238,6 +238,33 @@ dialog form { display: grid; gap: 16px; }
 .crew { display: flex; flex-wrap: wrap; }
 .crew .portrait { background: none; clip-path: none; width: 34px; height: 44px; }
 
+/* Sesiones ya comenzadas */
+.sessions-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px; margin-bottom: 36px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.sessions-panel h2 { font-size: 22px; }
+.sessions-panel h3 { font-size: 16px; }
+.sessions-panel ul { list-style: none; margin: 0; padding: 0; }
+.sessions-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.sessions > li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.sessions > li > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.sessions > li > :last-child { flex: none; align-items: center; }
+.sessions .path { display: block; font-size: 13px; }
+.sessions li li { font-size: 14px; }
+.sessions li li span { font-weight: 600; color: var(--idle); }
+.sessions .is-busy span { color: #1a7a4c; }
+.sessions .is-waiting span { color: #a84c05; }
+.sessions .ok { color: #1a7a4c; font-weight: 700; }
+.sessions-more { border-top: 1px solid var(--line); padding-top: 12px; }
+.sessions-more summary { font-weight: 600; padding: 4px 0; }
+.sessions-more .field { margin-top: 10px; }
+.sessions-more input { flex: 1 1 260px; min-width: 0; }
+.sessions-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 18px; }
+.sessions-ways > div { display: grid; gap: 8px; align-content: start; justify-items: start; }
+@media (max-width: 640px) {
+  .sessions-ways { grid-template-columns: minmax(0, 1fr); }
+  .sessions-head, .sessions > li { flex-direction: column; align-items: stretch; }
+  .sessions > li > :last-child { justify-self: start; }
+}
+
 /* Conectar */
 .connect-cols { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: start; }
 .seat-nav { border-top: 1px solid var(--line); }

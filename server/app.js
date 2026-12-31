@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serveStatic } from './static.js';
+import { Sessions } from './sessions.js';
 import { Setup } from './setup.js';
 import { Store } from './store.js';
 import { HttpError, parseIngest, parseOffice } from './validate.js';
@@ -123,6 +124,7 @@ export function createMonitosServer({
   });
 
   const setup = new Setup({ dataDir, rootDir, store, port: () => server.address()?.port, ...setupOptions });
+  const sessions = new Sessions({ setup, store, list: setupOptions.listSessions });
 
   function openStream(req, res, id) {
     const snapshot = store.snapshot(id);
@@ -179,6 +181,12 @@ export function createMonitosServer({
       }
       if (id === 'status' && parts.length === 2) { route(['GET']); return sendJson(res, 200, await setup.status()); }
       if (id === 'project' && parts.length === 3) { route(['GET']); return sendJson(res, 200, setup.project(sub)); }
+      if (id === 'sessions' && parts.length === 2) {
+        route(['GET', 'POST', 'DELETE']);
+        if (method === 'GET') return sendJson(res, 200, await sessions.list());
+        const body = await readJson(req, ADMIN_BYTES);
+        return sendJson(res, 200, await sessions[method === 'POST' ? 'add' : 'remove'](body ?? {}, now()));
+      }
       if (parts.length === 2 && ['project', 'launch', 'login', 'folder', 'shortcut'].includes(id)) {
         route(['POST']);
         const body = await readJson(req, ADMIN_BYTES);

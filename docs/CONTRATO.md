@@ -81,5 +81,8 @@ Los POST exigen `X-Monitos: 1`, JSON y mismo origen. El navegador nunca envía c
 - `GET /api/setup/status` → `{platform, defaultFolder, ais:[{id,name,installed,signedIn,native,…}]}`
 - `POST /api/setup/project` `{name, brief, folder|null, lead, leadModelId?, seats:[Seat & {why, ai, modelName?}]}` → 201 `{office, project}`
 - `GET /api/setup/project/:officeId` → `{project|null}` · `POST /api/setup/{launch,login,folder,shortcut}`
+- `GET /api/setup/sessions` → `{available, folders:[{folder, name, office:{id,name,removable}|null, sessions:[{id,name,status:"busy"|"waiting"|"idle",startedAt}]}]}` (de `claude agents --json`)
+- `POST /api/setup/sessions` `{officeId, folder, open?:"resume"|"teleport"}` → `{folder, opened|null}`. Sin `open`, la carpeta debe tener una sesión abierta. `DELETE` `{officeId, folder}` la desconecta.
+- Las carpetas agregadas así viven en `folders.json`; una oficina puede tener varias y una carpeta, solo una oficina.
 - El PM es el puesto `coordinacion`. Un agente ocupa primero el puesto con su mismo nombre y rol; después, el primero libre con su rol.
 - `.monitos/oficina.json` guarda url, token y puestos; `sync()` lo actualiza al cambiar de puerto o de token.

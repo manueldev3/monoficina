@@ -54,6 +54,7 @@ export function firstProgram(command) {
 
 const baseName = (path) => (typeof path === 'string' ? path.split(/[\\/]/).at(-1).slice(0, 100) || null : null);
 const hash = (text) => createHash('sha256').update(text).digest('hex').slice(0, 16);
+export const sessionAgentId = (sessionId) => `cc-${hash(sessionId)}`;
 
 function describeTool(tool, input) {
   let activity = TOOL_ACTIVITY[tool] ?? null;
@@ -81,10 +82,10 @@ function subagentRole(type) {
 }
 
 /** Traduce la entrada de un hook a eventos del contrato. Función pura; ignora lo que no conoce. */
-export function translate(input, { role = 'developer', name = 'Claude Code', seats = {}, ts = Date.now() } = {}) {
+export function translate(input, { role = 'developer', name = 'Claude Code', names = {}, seats = {}, ts = Date.now() } = {}) {
   if (!input || typeof input !== 'object' || typeof input.session_id !== 'string') return [];
-  const mainId = `cc-${hash(input.session_id)}`;
-  const main = { id: mainId, name, role, kind: 'claude-code' };
+  const mainId = sessionAgentId(input.session_id);
+  const main = { id: mainId, name: Object.hasOwn(names, mainId) ? names[mainId] : name, role, kind: 'claude-code' };
   if (typeof input.model === 'string') main.model = input.model;
 
   let agent = main;
@@ -155,10 +156,10 @@ function readOptions(argv, env) {
     if (key) options[key] = inline ?? argv[++i];
   }
   if (options.config) {
-    const { url, token, seats } = JSON.parse(readFileSync(options.config, 'utf8'));
+    const { url, token, seats, ...folder } = JSON.parse(readFileSync(options.config, 'utf8'));
     // Si coordina otra IA, esta sesión ocupa el primer puesto asignado a Claude Code.
     const own = seats.coordinacion?.ai === 'claude' ? seats.coordinacion : Object.values(seats).find((s) => s.ai === 'claude');
-    return { url, token, seats, role: own?.role, name: own?.label };
+    return { url, token, seats, names: folder.names, role: own?.role ?? folder.role, name: own?.label ?? folder.name };
   }
   return { ...options, url: options.url || 'http://127.0.0.1:4321', role: options.role || undefined, name: options.name || undefined };
 }
@@ -195,8 +196,8 @@ async function main() {
   setTimeout(quit, TOTAL_MS);
   const ts = Date.now();
   try {
-    const { url, token, role, name, seats } = readOptions(process.argv.slice(2), process.env);
-    const events = token ? translate(await readStdin(), { role, name, seats, ts }) : [];
+    const { url, token, role, name, names, seats } = readOptions(process.argv.slice(2), process.env);
+    const events = token ? translate(await readStdin(), { role, name, names, seats, ts }) : [];
     if (events.length) await post(url, token, events);
   } catch { /* observar nunca debe estorbar a la sesión */ }
   quit();

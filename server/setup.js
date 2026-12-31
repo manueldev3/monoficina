@@ -153,6 +153,15 @@ export class Setup {
     Object.assign(this, { dataDir, rootDir, store, port, home, openTerminal, pickFolder, detect });
     this.file = join(dataDir, 'projects.json');
     try { this.projects = JSON.parse(readFileSync(this.file, 'utf8')); } catch { this.projects = {}; }
+    // Carpetas agregadas desde una sesión ya comenzada: una oficina puede tener varias.
+    this.linksFile = join(dataDir, 'folders.json');
+    try { this.links = JSON.parse(readFileSync(this.linksFile, 'utf8')); } catch { this.links = []; }
+  }
+
+  saveLinks() {
+    mkdirSync(this.dataDir, { recursive: true });
+    writeFileSync(`${this.linksFile}.tmp`, JSON.stringify(this.links, null, 2), { mode: 0o600 });
+    renameSync(`${this.linksFile}.tmp`, this.linksFile);
   }
 
   save() {
@@ -268,9 +277,10 @@ export class Setup {
 
   /** Al arrancar en otro puerto o renovar el token, los proyectos siguen conectados. */
   sync(onlyId) {
-    for (const [id, p] of Object.entries(this.projects)) {
+    const all = [...Object.entries(this.projects).map(([id, p]) => [id, p.folder]), ...this.links.map((l) => [l.officeId, l.folder])];
+    for (const [id, folder] of all) {
       if (onlyId && id !== onlyId) continue;
-      const file = join(p.folder, '.monitos', 'oficina.json');
+      const file = join(folder, '.monitos', 'oficina.json');
       try {
         const config = JSON.parse(readFileSync(file, 'utf8'));
         if (config.officeId !== id) continue;

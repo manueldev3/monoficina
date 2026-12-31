@@ -139,7 +139,7 @@ function main() {
   const { file, changed, backup } = writeSettings(values.write, hooks);
   console.log(changed ? `Listo: ${file}` : `Ya estaba conectado, sin cambios: ${file}`);
   if (backup) console.log(`Respaldo: ${backup}`);
-  if (changed) console.log('El archivo contiene el token de tu oficina: no lo subas a git (ni su respaldo).\nAbre una sesión nueva de Claude Code en ese proyecto para verla llegar.');
+  if (changed) console.log('El archivo contiene el token de tu oficina: no lo subas a git (ni su respaldo).\nLas sesiones abiertas en ese proyecto llegarán con su siguiente acción.');
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {

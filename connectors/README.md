@@ -13,7 +13,9 @@ Requiere Claude Code 2.1.139 o posterior y Node en tu equipo. Conecta un proyect
 node "/ruta/a/monitos/connectors/claude-code-setup.mjs" --token "mon_..." --role developer --name "Claude Code" --write "/ruta/a/tu proyecto"
 ```
 
-Fusiona los hooks en `.claude/settings.local.json` de ese proyecto, conserva lo que ya tengas y guarda un respaldo. Puedes repetirlo sin duplicar nada. Sin `--write`, imprime el bloque para que lo pegues tú. Después abre una sesión nueva de Claude Code en el proyecto.
+Fusiona los hooks en `.claude/settings.local.json` de ese proyecto, conserva lo que ya tengas y guarda un respaldo. Puedes repetirlo sin duplicar nada. Sin `--write`, imprime el bloque para que lo pegues tú. Las sesiones abiertas en ese proyecto entran con su siguiente acción, sin reiniciarlas.
+
+Es más fácil desde la oficina: **Conectar agente** muestra tus sesiones abiertas y las agrega con un botón.
 
 - El archivo contiene el token: no lo subas a git, ni tampoco su respaldo (`*.bak`).
 - Cada sesión es un monito y cada subagente es otro, ligado a su sesión.

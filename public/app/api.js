@@ -34,7 +34,7 @@ export const api = {
   removeAgent: (id, agentId) => request('DELETE', `${officePath(id)}/agents/${encodeURIComponent(agentId)}`),
 };
 
-const local = (path, body) => request('POST', `/api/setup/${path}`, body, { 'X-Monitos': '1' });
+const local = (path, body, method = 'POST') => request(method, `/api/setup/${path}`, body, { 'X-Monitos': '1' });
 /** Instalación guiada: solo existe cuando Monoficina corre en este equipo. */
 export const setupApi = {
   status: () => request('GET', '/api/setup/status'),
@@ -44,6 +44,9 @@ export const setupApi = {
   login: (ai) => local('login', { ai }),
   pickFolder: async () => (await local('folder', {})).folder,
   shortcut: () => local('shortcut', {}),
+  sessions: () => request('GET', '/api/setup/sessions'),
+  addSessions: (officeId, folder, open) => local('sessions', { officeId, folder, open }),
+  removeSessions: (officeId, folder) => local('sessions', { officeId, folder }, 'DELETE'),
 };
 
 let catalogPromise = null;

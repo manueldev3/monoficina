@@ -61,6 +61,16 @@ En la carpeta de tu proyecto se crea `.monitos/` (instrucciones y conexión) y, 
 
 Si mueves la carpeta de Monoficina, los proyectos ya conectados dejan de avisar.
 
+## Sesiones ya comenzadas
+
+En tu oficina, **Conectar agente** muestra las sesiones de Claude Code que tienes abiertas en tu equipo.
+
+- **Abiertas:** agrégalas con un botón, sin cerrarlas. Entran todas las de esa carpeta, también las que abras después.
+- **Cerradas:** elige la carpeta y retómalas desde la lista de Claude Code.
+- **En la nube:** la nube no puede avisar a tu computadora. Claude Code trae una copia de la sesión a tu equipo y desde ahí la ves trabajar. Lo que la nube siga haciendo por su cuenta no aparece. Necesitas el mismo repositorio clonado, sin cambios pendientes, y tu cuenta de claude.ai.
+
+Para dejar de ver una carpeta, usa **Quitar** en la misma pantalla.
+
 ## Privacidad
 
 El servidor escucha solo en tu equipo y no hace peticiones a terceros. La oficina recibe metadatos: puesto, estado, herramienta y nombre del archivo. No recibe tus conversaciones ni tu código. La descripción de tu proyecto se guarda en su propia carpeta para que tu IA la lea.

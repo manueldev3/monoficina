@@ -3,6 +3,7 @@ import { h, fill, toast, portrait, announce, extLink, prefs } from '/app/ui.js';
 import { api, setupApi, loadCatalog, liveSource } from '/app/api.js';
 import { creditLine, hireBlock } from '/app/credit.js';
 import { openAiBlock } from '/app/open-ai.js';
+import { openSessions } from '/app/sessions-panel.js';
 import { AREAS, areaOf, economicModel, specialistsFor } from '/shared/specialists.js';
 
 const STEPS = ['Tu IA', 'Tu proyecto', 'Tu equipo', 'Empezar'];
@@ -79,6 +80,7 @@ function stepAi() {
         installed.map((a) => choice(a.id, a.name, a.signedIn === false ? 'Falta iniciar sesión.' : a.native ? 'Conexión completa: verás cada acción en vivo.' : 'Avisa a la oficina cuando empieza, espera o termina.', session(a))),
         choice('otra', 'Uso otra IA', 'Un editor, una app u otra herramienta que pueda leer archivos y usar la terminal.')),
       leadBox,
+      installed.some((a) => a.id === 'claude') && h('p', null, '¿Ya tienes trabajo en marcha con Claude Code? ', h('button', { type: 'button', class: 'link', onclick: () => openSessions().catch((err) => say(error, err.message)) }, 'Agrega tus sesiones ya comenzadas')),
       missing.length > 0 && h('details', { class: 'missing', open: !installed.length }, h('summary', null, 'IA que puedes instalar'),
         h('ul', null, missing.map((a) => h('li', null, extLink(a.url, `Instrucciones oficiales de ${a.name}`))))),
       error,

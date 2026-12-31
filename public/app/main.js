@@ -5,6 +5,7 @@ import { officeView } from './view-office.js';
 import { buildView } from './view-build.js';
 import { connectView } from './view-connect.js';
 import { officeSettings } from './view-settings.js';
+import { openSessions } from './sessions-panel.js';
 
 const main = document.getElementById('main');
 const bar = document.getElementById('bar');
@@ -116,7 +117,7 @@ async function route() {
       showNotice({
         title: 'Tu oficina todavía está vacía',
         text: 'Cuéntanos tu proyecto, elige a tu equipo y abre tu propia IA. Verás a cada agente trabajar aquí, en su escritorio.',
-        actions: [h('a', { class: 'btn primary', href: '/instalar/' }, 'Montar mi oficina'), h('a', { class: 'btn', href: '#/demo' }, 'Ver demo')],
+        actions: [h('a', { class: 'btn primary', href: '/instalar/' }, 'Montar mi oficina'), h('button', { type: 'button', class: 'btn', onclick: () => openSessions().catch(showError) }, 'Traer mis sesiones abiertas'), h('a', { class: 'btn', href: '#/demo' }, 'Ver demo')],
       }, 'Bienvenida');
       return;
     }
