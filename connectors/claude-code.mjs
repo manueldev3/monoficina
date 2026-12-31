@@ -89,7 +89,9 @@ export function translate(input, { role = 'developer', name = 'Claude Code', sea
 
   let agent = main;
   if (typeof input.agent_id === 'string' && input.agent_id) {
-    const type = typeof input.agent_type === 'string' && input.agent_type ? input.agent_type : 'Subagente';
+    // Sin tipo es un ayudante interno de Claude Code, no alguien del equipo.
+    if (typeof input.agent_type !== 'string' || !input.agent_type) return [];
+    const type = input.agent_type;
     const code = type.startsWith('monitos-') ? type.slice(8) : '';
     const seat = Object.hasOwn(seats, code) ? seats[code] : null;
     agent = { id: `${mainId}-${hash(input.agent_id)}`, name: seat?.label ?? (code ? code.charAt(0).toUpperCase() + code.slice(1).replaceAll('-', ' ') : type).slice(0, 60), role: seat?.role ?? subagentRole(type), kind: 'claude-code', parentId: mainId };
@@ -111,6 +113,8 @@ export function translate(input, { role = 'developer', name = 'Claude Code', sea
       if (tool === 'SubagentHandback') return [event('message', { tool, to: mainId })];
       return [event('tool.start', { tool, ...describeTool(tool, toolInput) })];
     case 'PostToolUse':
+      // Llega después de SubagentStop: haría volver a quien ya entregó su trabajo.
+      if (tool === 'SubagentHandback') return [];
       return [event('tool.end', { tool })];
     case 'PostToolUseFailure':
       // Que falle una herramienta es parte normal del trabajo; "error" se reserva para StopFailure.

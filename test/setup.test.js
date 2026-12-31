@@ -178,3 +178,10 @@ test('hooks: con --config el proceso real llega como PM', async () => {
   const [agent] = app.store.snapshot(json.office.id).agents;
   assert.deepEqual([agent.name, agent.role, agent.state], ['PM', 'planner', 'idle']);
 });
+
+test('hooks: quien entregó su trabajo no revive y los ayudantes internos no aparecen', () => {
+  const as = (extra) => translate({ session_id: 's', agent_id: 'a', agent_type: 'monitos-dev', ...extra });
+  assert.deepEqual(as({ hook_event_name: 'SubagentStop' }).map((e) => e.type), ['task.done', 'agent.offline']);
+  assert.deepEqual(as({ hook_event_name: 'PostToolUse', tool_name: 'SubagentHandback' }), []);
+  for (const agent_type of ['', undefined]) assert.deepEqual(as({ hook_event_name: 'SubagentStop', agent_type }), []);
+});
